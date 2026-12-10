@@ -155,7 +155,7 @@ html{overflow-x:clip}
 .viz .wrap,.about .wrap{position:relative}
 
 /* gallery tiles: a clip reveal from below as each enters, and a slow parallax inside */
-.tile .tile__btn{background:var(--ph,var(--ink-2));clip-path:inset(calc((1 - var(--spe,1)) * 38%) 0 0 0 round 14px);contain:paint}
+.tile .tile__btn{background:var(--ph,var(--ink-2));clip-path:inset(0 0 calc((1 - var(--spe,1)) * 38%) 0 round 14px) /* opens downwards: top edge set, the bottom unrolls */;contain:paint}
 /* the scroll drift lives on `translate` with no transition (a transition here made every scroll step lag and wobble);
    the hover zoom lives on `scale`, which keeps its easing */
 .tile .tile__btn img,.tile .tile__btn video{transform:none;translate:0 calc((var(--sp,.5) - .5) * -9%);scale:1.12;transition:scale .6s var(--ease),opacity .5s ease;will-change:translate}
