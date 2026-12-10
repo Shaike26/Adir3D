@@ -36,7 +36,7 @@ main:focus{outline:none}
 .nav__links a::after{content:"";position:absolute;right:0;bottom:4px;height:1px;width:0;background:var(--gold);transition:width .3s var(--ease)}
 .nav__links a:hover{color:var(--gold-lt)}
 .nav__links a:hover::after{width:100%}
-.nav__cta{border-radius:999px;padding:10px 22px;color:var(--gold-lt);--btn-bg:rgba(15,9,3,.6);min-height:44px}
+.nav__cta{border-radius:999px;padding:10px 22px;color:var(--gold-lt);--btn-bg:#140d06;min-height:44px}
 .nav__burger{display:none;flex-direction:column;gap:5px;padding:14px;min-width:44px;min-height:44px;justify-content:center}
 .nav__burger i{display:block;width:22px;height:1px;background:var(--cream);transition:transform .3s var(--ease)}
 .nav__burger--open i:first-child{transform:translateY(3px) rotate(45deg)}
@@ -158,27 +158,28 @@ main:focus{outline:none}
 .btn{font-size:15px;letter-spacing:.01em;text-align:center;text-decoration:none;padding:13px 28px;min-height:48px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;transition:color .2s var(--ease),transform .15s var(--ease)}
 .btn:active{transform:scale(.97)}
 .btn--gold{--btn-bg:var(--gold-lt);color:#1A1004}
-.btn--ghost{--btn-bg:rgba(15,9,3,.7);color:rgba(246,239,226,.9)}
+.btn--ghost{--btn-bg:#140d06;color:rgba(246,239,226,.9)}
 .btn--ghost:hover{color:var(--gold-lt)}
 
-/* ───────── GEMINI RING BUTTONS (site palette: gold, wireframe cyan, cream) ───────── */
-@property --gem-a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.gem{
-  position:relative;isolation:isolate;border:1.5px solid transparent;
-  background:conic-gradient(from var(--gem-a),var(--gem-1),var(--gem-2),var(--gem-3),var(--gem-1)) border-box;
-  animation:gem-spin 6.5s linear infinite paused;
-}
-.gem::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--btn-bg,var(--ink))}
-.gem::after{
-  content:"";position:absolute;inset:-4px;z-index:-2;border-radius:inherit;
-  background:conic-gradient(from var(--gem-a),var(--gem-1),var(--gem-2),var(--gem-3),var(--gem-1));
-  filter:blur(12px);opacity:0;transition:opacity .3s;animation:inherit;
-}
-.gem:hover,.gem:focus-visible{animation-play-state:running}
-.gem:hover::after,.gem:focus-visible::after{opacity:.5}
-.gem--primary.gem--live{animation-play-state:running} /* spins only while on screen (useGemLive): an angle animation restyles every frame */
-.gem--primary::after{opacity:.28}
-@keyframes gem-spin{to{--gem-a:360deg}}
+/* ───────── GEMINI RING BUTTONS (site palette: gold, wireframe cyan, cream) ─────────
+   A conic gradient square spins behind the button (a transform, so it runs on the compositor,
+   not the main thread); the fill (::before) sits 1.5px inside, leaving the turning ring. The glow
+   is a box-shadow in the same colours, brighter on primary buttons and on hover/focus.
+   useGemLive adds .gem--live while the button is on screen; off screen the ring rests. */
+.gem{position:relative;isolation:isolate;overflow:hidden;border:0;background:none;
+  box-shadow:0 0 18px -6px rgba(200,161,90,.45),0 0 26px -10px rgba(143,230,242,.35);transition:box-shadow .25s ease,color .25s ease,transform .15s var(--out,ease)}
+.gem::after{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:max(130%,140px);aspect-ratio:1;
+  background:conic-gradient(var(--gem-1),var(--gem-2),var(--gem-3),var(--gem-1));
+  transform:translate(-50%,-50%) rotate(0deg);animation:gem-turn 6.5s linear infinite paused;will-change:transform}
+.gem::before{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:inherit;background:var(--btn-bg,var(--ink));transition:background-color .25s ease}
+.gem.gem--live::after{animation-play-state:running}
+.gem--primary{box-shadow:0 0 22px -4px rgba(200,161,90,.6),0 0 30px -8px rgba(143,230,242,.45)}
+.gem:active{transform:scale(.97)}
+.gem:focus-visible{box-shadow:0 0 26px -2px rgba(200,161,90,.75),0 0 34px -6px rgba(143,230,242,.6)}
+@media (hover:hover) and (pointer:fine){ .gem:hover{box-shadow:0 0 26px -2px rgba(200,161,90,.75),0 0 34px -6px rgba(143,230,242,.6)} }
+@keyframes gem-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .gem::after{animation:none} }
+.a11y-still .gem::after{animation:none}
 
 /* ───────── BRIEF (one question at a time) ───────── */
 .brief{

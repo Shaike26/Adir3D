@@ -99,20 +99,20 @@ export function FollowLabel() {
   return <div ref={el} className="follow" aria-hidden="true" />;
 }
 
-/** Lets primary Gemini-ring buttons spin only while they are on screen. The ring is an
+/** Lets Gemini-ring buttons spin only while they are on screen. The ring is an
  *  animated angle property, restyled on the main thread every frame, so an off-screen
  *  spinner was costing the page work even when nothing moved. */
 export function useGemLive() {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.gem--primary').forEach((e) => e.classList.add('gem--live'));
+      document.querySelectorAll('.gem').forEach((e) => e.classList.add('gem--live'));
       return;
     }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle('gem--live', e.isIntersecting));
     });
     const seen = new WeakSet();
-    const scan = () => document.querySelectorAll('.gem--primary').forEach((e) => {
+    const scan = () => document.querySelectorAll('.gem').forEach((e) => {
       if (!seen.has(e)) { seen.add(e); io.observe(e); }
     });
     scan();

@@ -227,3 +227,14 @@ html.a11y-still .contact .sec-title{opacity:1}
 }
 html.a11y-still .rn-stage__grain{animation:none}
 html.a11y-still .rn-ch__eyebrow,html.a11y-still .rn-ch__title,html.a11y-still .rn-divider,html.a11y-still .rn-ch__body,html.a11y-still .rn-foot{filter:none;transform:none}
+
+/* Gemini ring on the film's own buttons: the ring comes from .gem, the fill from --btn-bg */
+.rn-nav__links .rn-nav__cta.gem,.rn-btn.gem{border:0;background:none}
+.rn-nav__links .rn-nav__cta.gem{--btn-bg:#140d06}
+.rn-btn--gold.gem{--btn-bg:var(--gold-lt);color:#1A1004}
+.rn-btn--ghost.gem{--btn-bg:#140d06}
+@media (hover:hover) and (pointer:fine){
+  .rn-nav__links .rn-nav__cta.gem:hover{--btn-bg:var(--gold);color:var(--ink);background:none}
+  .rn-btn--gold.gem:hover{--btn-bg:#140d06;color:var(--gold-lt);background:none}
+  .rn-btn--ghost.gem:hover{color:var(--gold-lt)}
+}

@@ -50,7 +50,7 @@ function Nav({ stuck, onGo, onBrief }) {
         </button>
         <nav className="rn-nav__links rn-nav__links--end" aria-label="משני">
           <a href="#about">אודות</a>
-          <button className="rn-nav__cta" onClick={onBrief}>בואו נדבר</button>
+          <button className="rn-nav__cta gem" onClick={onBrief}>בואו נדבר</button>
         </nav>
         <button className={`rn-nav__burger${open ? ' rn-nav__burger--open' : ''}`} onClick={() => setOpen((v) => !v)}
           aria-label="תפריט" aria-expanded={open} aria-controls="rn-drawer">
@@ -111,8 +111,8 @@ function FooterPanel({ data, active, onGo, onBrief, onNext }) {
       </div>
       <div className="rn-foot rn-foot--bridge">
         <div className="rn-foot__cta">
-          <button className="rn-btn rn-btn--gold" onClick={onNext} tabIndex={t}>לכל ההדמיות</button>
-          <button className="rn-btn rn-btn--ghost" onClick={onBrief} tabIndex={t}>בואו נדבר</button>
+          <button className="rn-btn rn-btn--gold gem gem--primary" onClick={onNext} tabIndex={t}>לכל ההדמיות</button>
+          <button className="rn-btn rn-btn--ghost gem" onClick={onBrief} tabIndex={t}>בואו נדבר</button>
         </div>
       </div>
     </section>
