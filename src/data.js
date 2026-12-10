@@ -134,4 +134,5 @@ export const CONTACT = {
   tel: '+972509111077',
   wa: '972509111077',
   instagram: 'adir.interior.design',
+  email: 'Adir3Design@gmail.com', // as shown on adir3design.com/contact (its mailto link points to adirassayag@gmail.com)
 };

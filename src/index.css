@@ -753,3 +753,16 @@ html.a11y-still .rn-after .viz.cor{margin-top:0} html.a11y-still .rn-after .cor_
 .rn-pre__solid{stroke:var(--gold-lt);stroke-width:2;fill:none}
 .rn-pre__glow{fill:rgba(255,214,140,.12);stroke:none}
 @media (max-width:860px){ .rn-nav__logo{height:24px} .foot__logo .logo__sub{display:none} }
+/* gizmo mark: the rotate handle in the site's cyan */
+.logo-mark__rot{stroke:var(--holo)}
+.rn-pre__outline .logo-mark{opacity:.3}
+.rn-pre__solid .logo-mark{color:var(--gold-lt)}
+.rn-pre__house .logo-mark{width:84px;height:84px;overflow:visible}
+.rn-pre__house{width:76px}
+/* footer socials */
+.socials{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.socials a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(231,201,141,.3);color:var(--gold-lt);transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.socials svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.socials svg .fill{fill:currentColor;stroke:none}
+@media (hover:hover) and (pointer:fine){ .socials a:hover{background:var(--gold-lt);color:var(--ink);border-color:var(--gold-lt)} }
+.socials a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}

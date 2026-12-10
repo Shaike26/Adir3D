@@ -1,25 +1,31 @@
 /**
- * Studio Adir Assayag mark: an arched doorway with a perspective "A" inside it. The A's legs are
- * the floor lines of a room running to one vanishing point at the top of the arch, its crossbar is
- * the horizon line: interior design (the doorway) and visualisation (the perspective) in one figure.
- * Drawn in strokes so it can sit on any colour; stroke follows currentColor.
+ * Studio Adir Assayag mark (option 07, "the gizmo"): the Hebrew letter א built from the move
+ * handles of a 3D program. The long diagonal is an axis with an arrow at each end, the upper arm
+ * ends in a round rotate handle (picked out in the site's cyan), the lower arm in a square scale
+ * handle, and a dot marks the pivot. Anyone who works in 3D reads the tool; everyone reads the
+ * initial. Strokes follow currentColor; the handle accent follows --holo.
  */
 export const MARK = {
-  arch: 'M10 78 V32 A22 22 0 0 1 54 32 V78',
-  a: 'M32 10 L17 78 M32 10 L47 78',
-  bar: 'M22.6 54 H41.4',
-  floor: 'M4 78 H60',
+  axis: 'M18 16 L66 70',
+  headA: 'M66 70 l-1.5 -8 l-6.5 5 z',
+  headB: 'M18 16 l1.5 8 l6.5 -5 z',
+  armUp: 'M50 34 L58 18',
+  armDown: 'M34 52 L26 68',
 };
 
 export function LogoMark({ className = '', title }) {
   return (
-    <svg className={`logo-mark ${className}`} viewBox="0 0 64 84" role={title ? 'img' : undefined}
+    <svg className={`logo-mark ${className}`} viewBox="0 0 84 84" role={title ? 'img' : undefined}
       aria-label={title} aria-hidden={title ? undefined : 'true'} fill="none" stroke="currentColor"
-      strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d={MARK.arch} />
-      <path d={MARK.a} strokeWidth="1.6" />
-      <path d={MARK.bar} strokeWidth="1.6" />
-      <path d={MARK.floor} />
+      strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <path d={MARK.axis} />
+      <path d={MARK.headA} fill="currentColor" strokeWidth="1.8" />
+      <path d={MARK.headB} fill="currentColor" strokeWidth="1.8" />
+      <path d={MARK.armUp} />
+      <circle className="logo-mark__rot" cx="60" cy="14" r="4.4" strokeWidth="2.4" />
+      <path d={MARK.armDown} />
+      <rect x="20.5" y="68" width="8" height="8" strokeWidth="2.4" />
+      <circle cx="42" cy="43" r="2.4" fill="currentColor" stroke="none" />
     </svg>
   );
 }

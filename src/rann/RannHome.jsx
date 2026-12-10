@@ -1,4 +1,4 @@
-import { LogoMark, MARK } from '../components/Logo.jsx';
+import { LogoMark } from '../components/Logo.jsx';
 import { useState } from 'react';
 import { useScrollFilm } from './useScrollFilm.js';
 import { CHAPTERS, FOOTER, NAV_SHORT } from './chapters.js';
@@ -22,11 +22,10 @@ function Preloader({ pct, done }) {
     <div className={`rn-pre${done ? ' rn-pre--done' : ''}`} role="status" aria-live="polite">
       <div className="rn-pre__inner">
         {/* the studio mark, filling with light from the threshold up as the film loads */}
-        <svg className="rn-pre__house" viewBox="0 0 64 84" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <defs><clipPath id="rnFill"><rect x="0" y={y * 84 / 160} width="64" height="84" /></clipPath></defs>
-          <g className="rn-pre__outline"><path d={MARK.arch} /><path d={MARK.a} /><path d={MARK.bar} /><path d={MARK.floor} /></g>
-          <path className="rn-pre__glow" clipPath="url(#rnFill)" d="M10 78 V32 A22 22 0 0 1 54 32 V78 Z" />
-          <g className="rn-pre__solid" clipPath="url(#rnFill)"><path d={MARK.arch} /><path d={MARK.a} /><path d={MARK.bar} /><path d={MARK.floor} /></g>
+        <svg className="rn-pre__house" viewBox="0 0 84 84" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <defs><clipPath id="rnFill"><rect x="0" y={y * 84 / 160} width="84" height="84" /></clipPath></defs>
+          <g className="rn-pre__outline"><LogoMark /></g>
+          <g className="rn-pre__solid" clipPath="url(#rnFill)"><LogoMark /></g>
         </svg>
         <div className="rn-pre__mark">אדיר אסייג</div>
         <div className="rn-pre__pct">{pct}<i>%</i></div>
