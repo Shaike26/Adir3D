@@ -22,13 +22,19 @@ export default function Showcase() {
   useEffect(() => {
     // the wipes chase the scroll with the same weighted glide as the opening film,
     // so a mouse wheel's steps read as one smooth move instead of jumps
-    let raf = 0, cur = -1, target = 0;
-    const measure = () => {
+    let raf = 0, cur = -1, target = 0, box = null, lastK = -1;
+    // the section's place on the page is measured on resize only; scrolling just reads scrollY
+    const size = () => {
       const s = sec.current;
-      if (!s) return 0;
+      if (!s) return;
       const r = s.getBoundingClientRect();
-      const total = r.height - window.innerHeight;
-      return (total > 0 ? clamp(-r.top / total, 0, 1) : 0) * (PROJECTS.length - 1);
+      box = { top: r.top + window.scrollY, total: r.height - window.innerHeight };
+    };
+    const measure = () => {
+      if (!box) size();
+      if (!box) return 0;
+      const t = -(box.top - window.scrollY);
+      return (box.total > 0 ? clamp(t / box.total, 0, 1) : 0) * (PROJECTS.length - 1);
     };
     const paint = (pos) => {
       const s = sec.current;
@@ -45,7 +51,7 @@ export default function Showcase() {
         el.style.setProperty('--zoom', quick ? 1 : (1.14 - 0.14 * e).toFixed(4));
       });
       s.style.setProperty('--show-p', (pos / (PROJECTS.length - 1)).toFixed(4));
-      setK(active);
+      if (active !== lastK) { lastK = active; setK(active); }
     };
     const tick = () => {
       raf = 0;
@@ -54,11 +60,20 @@ export default function Showcase() {
       else { cur += d * 0.14; raf = requestAnimationFrame(tick); }
       paint(cur);
     };
-    const on = () => { target = measure(); if (!raf) raf = requestAnimationFrame(tick); };
-    target = measure(); cur = target; paint(cur);
+    let lastT = -1;
+    const on = () => {
+      target = measure();
+      if (target === lastT && cur === target) return; // off this section: no work while the rest scrolls
+      lastT = target;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const resize = () => { size(); on(); };
+    size(); target = measure(); cur = target; paint(cur);
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(resize) : null;
+    ro?.observe(document.body);
     window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+    window.addEventListener('resize', resize);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', resize); ro?.disconnect(); cancelAnimationFrame(raf); };
   }, []);
 
   return (

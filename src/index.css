@@ -134,7 +134,7 @@ main:focus{outline:none}
 .proj__place{font-size:15px;color:rgba(29,24,18,.72)}
 
 /* about */
-.about__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about__grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:center}
 .about__img{width:100%;height:auto;aspect-ratio:4/5;max-height:min(78vh,720px);object-fit:cover;object-position:50% 45%;border-radius:16px}
 .services{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .services li{border-top:1px solid rgba(200,161,90,.3);padding-top:14px}
@@ -176,7 +176,7 @@ main:focus{outline:none}
 }
 .gem:hover,.gem:focus-visible{animation-play-state:running}
 .gem:hover::after,.gem:focus-visible::after{opacity:.5}
-.gem--primary{animation-play-state:running}
+.gem--primary.gem--live{animation-play-state:running} /* spins only while on screen (useGemLive): an angle animation restyles every frame */
 .gem--primary::after{opacity:.28}
 @keyframes gem-spin{to{--gem-a:360deg}}
 
@@ -297,7 +297,7 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
 /* ───────── SHOWCASE (projects, pinned) ───────── */
 .show{position:relative;height:420vh;background:var(--paper);color:var(--paper-ink);--show-p:0}
 .show__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
-.show__grid{width:min(1320px,100% - 2 * var(--pad));margin-inline:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:60px}
+.show__grid{width:min(1320px,100% - 2 * var(--pad));margin-inline:auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:60px}
 .show .eyebrow{color:#8A6326}.show .sec-title span{color:#8A6326}
 .show__items{position:relative;min-height:300px;margin-top:28px}
 .show__item{position:absolute;inset:0 0 auto 0;visibility:hidden;transition:visibility 0s linear .4s}
@@ -376,3 +376,44 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
 }
 html.a11y-still .film__stage{transform:none !important}
 html.a11y-still [data-reveal]{opacity:1 !important;transform:none !important}
+
+/* ───────── BLUEPRINT REVEAL (web-effects #12): drawing → render, scrubbed by scroll ───────── */
+/* The section is 240vh with a sticky 100vh stage. useScrollVars' --sp runs 0→1 over (240+100)vh of
+   scroll, so the pinned stretch is sp .294 → .706; --bp maps that stretch to 0 → 1. */
+.bp{position:relative;height:240vh;--bp:clamp(0,calc((var(--sp,0) - .294) / .412),1)}
+.bp__stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(80px,10vh,120px) var(--pad) clamp(32px,6vh,64px);box-sizing:border-box;overflow:clip}
+.bp__copy{max-width:440px;opacity:clamp(.0,calc(var(--spe,0) * 1.4 - .2),1);translate:0 calc((1 - var(--spe,0)) * 24px)}
+.bp__body{margin:20px 0 0;font-size:17px;line-height:1.75;color:rgba(246,239,226,.78)}
+.bp__sheet{margin:0}
+.bp__frame{position:relative;aspect-ratio:1400/788;border-radius:14px;overflow:hidden;contain:paint;
+  background:linear-gradient(rgba(200,161,90,.07) 1px,transparent 1px) 0 0/40px 40px,
+             linear-gradient(90deg,rgba(200,161,90,.07) 1px,transparent 1px) 0 0/40px 40px,#120c05;
+  box-shadow:0 0 0 1px rgba(231,201,141,.22),0 40px 90px -40px rgba(0,0,0,.9)}
+.bp__draw{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--gold-lt);stroke-width:1.4;stroke-linecap:round;
+  opacity:calc(1 - clamp(0,(var(--bp) - .62) / .3,1) * .78)}
+.bp__draw line{stroke-dasharray:1 1}
+/* eight passes, longest lines first; each pass takes .26 of the drawing stretch, starting .04 apart */
+.bp__g{stroke-dashoffset:calc(1 - clamp(0,(var(--bp) - var(--i) * .04) / .26,1))}
+.bp__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  clip-path:inset(0 0 0 calc((1 - clamp(0,(var(--bp) - .55) / .35,1)) * 100%))}
+.bp__edge{position:absolute;top:0;bottom:0;width:1px;background:var(--gold-lt);box-shadow:0 0 18px 2px rgba(231,201,141,.55);
+  left:calc(clamp(0,(var(--bp) - .55) / .35,1) * -100% + 100%);
+  opacity:calc(clamp(0,(var(--bp) - .55) * 20,1) * (1 - clamp(0,(var(--bp) - .88) * 14,1)))}
+.bp__tag{position:absolute;top:14px;font-size:12px;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(15,9,3,.7);border:1px solid rgba(231,201,141,.3);color:var(--gold-lt)}
+.bp__tag--a{left:14px;opacity:calc(1 - clamp(0,(var(--bp) - .7) * 6,1))}
+.bp__tag--b{right:14px;opacity:clamp(0,(var(--bp) - .8) * 6,1)}
+.bp__cap{margin-top:14px;font-size:14px;color:rgba(246,239,226,.55)}
+@media (max-width:860px){
+  .bp{height:220vh;--bp:clamp(0,calc((var(--sp,0) - .3125) / .375),1)}
+  .bp__stage{grid-template-columns:1fr;align-content:center;gap:28px;padding-top:88px}
+  .bp__frame{aspect-ratio:4/5}
+  .bp__body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bp{height:auto;--bp:1}
+  .bp__stage{position:relative;height:auto;padding-block:clamp(72px,12vh,140px)}
+  .bp__copy{opacity:1;translate:none}
+}
+.a11y-still .bp{height:auto;--bp:1}
+.a11y-still .bp__stage{position:relative;height:auto;padding-block:clamp(72px,12vh,140px)}
+.a11y-still .bp__copy{opacity:1;translate:none}

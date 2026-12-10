@@ -69,7 +69,7 @@ function Nav({ stuck, onGo, onBrief }) {
   );
 }
 
-function Rail({ active, progress, onGo }) {
+function Rail({ active, onGo }) {
   return (
     <aside className="rn-rail" aria-label="פרקים">
       {CHAPTERS.map((c, i) => (
@@ -78,7 +78,7 @@ function Rail({ active, progress, onGo }) {
           {c.n}
         </button>
       ))}
-      <span className="rn-rail__track" aria-hidden="true"><i style={{ transform: `scaleY(${progress})` }} /></span>
+      <span className="rn-rail__track" aria-hidden="true"><i /></span>
     </aside>
   );
 }
@@ -121,7 +121,7 @@ function FooterPanel({ data, active, onGo, onBrief, onNext }) {
 
 /** The opening film, Rann Mahal style: sticky stage, five chapters, rail; the last chapter hands over to the page below. */
 export default function RannHome({ onBrief, onNext }) {
-  const { trackRef, canvasRef, loadPct, isReady, section, progress, goTo } = useScrollFilm({
+  const { trackRef, canvasRef, loadPct, isReady, section, stuck, goTo } = useScrollFilm({
     frames: FRAMES, sections: SECTIONS, stride: 6, ease: 0.16, framePath,
   });
   // the scrim follows the copy, so the palace stays unobstructed on the other side
@@ -130,7 +130,7 @@ export default function RannHome({ onBrief, onNext }) {
   return (
     <div className="rn" ref={trackRef}>
       <Preloader pct={loadPct} done={isReady} />
-      <Nav stuck={progress > 0.008} onGo={goTo} onBrief={onBrief} />
+      <Nav stuck={stuck} onGo={goTo} onBrief={onBrief} />
       {/* sticky, not fixed: the film holds the screen for the length of the track, then the page carries on below */}
       <div className="rn-sticky">
       <div className="rn-stage">
@@ -144,7 +144,7 @@ export default function RannHome({ onBrief, onNext }) {
         <div className="rn-stage__vignette" />
         <div className="rn-stage__grain" />
       </div>
-      <Rail active={section} progress={progress} onGo={goTo} />
+      <Rail active={section} onGo={goTo} />
       <div className="rn-copy">
         {CHAPTERS.map((c, i) =>
           c.side === 'footer'

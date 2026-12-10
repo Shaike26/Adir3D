@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import Nav from './components/Nav.jsx';
 import Viz from './components/Viz.jsx';
+import Blueprint from './components/Blueprint.jsx';
 import Showcase from './components/Showcase.jsx';
 import ProjectPage from './components/ProjectPage.jsx';
 import { About, Contact } from './components/Sections.jsx';
 import Brief from './components/Brief.jsx';
 import A11yMenu from './components/A11yMenu.jsx';
-import { FollowLabel, useReveal, useScrollVars } from './components/Motion.jsx';
+import { FollowLabel, useGemLive, useReveal, useScrollVars } from './components/Motion.jsx';
 import RannHome from './rann/RannHome.jsx';
 import { PROJECTS } from './data.js';
 
@@ -24,6 +25,7 @@ export default function App() {
   const view = project ? 'project' : 'home';
   useReveal(project || view);
   useScrollVars(project || view);
+  useGemLive();
 
   useEffect(() => {
     if (history.scrollRestoration) history.scrollRestoration = 'manual';
@@ -47,7 +49,7 @@ export default function App() {
     <>
       {view === 'project' && <Nav onBrief={open} />}
       <main id="main" tabIndex={-1} className={view === 'home' ? 'rn-after' : undefined}>
-        {view === 'home' && (<><RannHome onBrief={open} onNext={toViz} /><Viz /><Showcase /><About /></>)}
+        {view === 'home' && (<><RannHome onBrief={open} onNext={toViz} /><Viz /><Blueprint /><Showcase /><About /></>)}
         {view === 'project' && <ProjectPage key={project} slug={project} onBrief={open} />}
       </main>
       <Contact onBrief={open} />

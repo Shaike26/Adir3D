@@ -33,16 +33,21 @@ export function useScrollVars(key) {
     if (still()) { els.forEach((e) => set(e, 0.5, 1)); return; }
     let raf = 0;
     const last = new Map();
+    // Positions are measured once (and again when the page's size changes), so scrolling
+    // only does arithmetic on scrollY: no layout read on every frame.
+    let pos = [];
+    const measure = () => {
+      const y = window.scrollY;
+      pos = els.map((e) => { const r = e.getBoundingClientRect(); return { top: r.top + y, h: r.height }; });
+    };
     const run = () => {
       raf = 0;
-      const vh = window.innerHeight;
-      // read every position first, then write: interleaving the two forced a layout per element
-      const rects = els.map((e) => e.getBoundingClientRect());
+      const vh = window.innerHeight, y = window.scrollY;
       els.forEach((e, i) => {
-        const r = rects[i];
-        if (r.bottom < -vh || r.top > vh * 2) return;
-        const sp = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-        const spe = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.45)));
+        const top = pos[i].top - y, h = pos[i].h;
+        if (top + h < -vh || top > vh * 2) return;
+        const sp = Math.min(1, Math.max(0, (vh - top) / (vh + h)));
+        const spe = Math.min(1, Math.max(0, (vh - top) / (vh * 0.45)));
         const k = sp.toFixed(3) + spe.toFixed(3);
         if (last.get(e) === k) return;
         last.set(e, k);
@@ -50,10 +55,13 @@ export function useScrollVars(key) {
       });
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(run); };
-    run();
+    const remeasure = () => { measure(); on(); };
+    measure(); run();
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(remeasure) : null;
+    ro?.observe(document.body);
     window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+    window.addEventListener('resize', remeasure);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', remeasure); ro?.disconnect(); cancelAnimationFrame(raf); };
   }, [key]);
 }
 
@@ -89,4 +97,27 @@ export function FollowLabel() {
     return () => { window.removeEventListener('pointermove', move); cancelAnimationFrame(raf); };
   }, []);
   return <div ref={el} className="follow" aria-hidden="true" />;
+}
+
+/** Lets primary Gemini-ring buttons spin only while they are on screen. The ring is an
+ *  animated angle property, restyled on the main thread every frame, so an off-screen
+ *  spinner was costing the page work even when nothing moved. */
+export function useGemLive() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.gem--primary').forEach((e) => e.classList.add('gem--live'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('gem--live', e.isIntersecting));
+    });
+    const seen = new WeakSet();
+    const scan = () => document.querySelectorAll('.gem--primary').forEach((e) => {
+      if (!seen.has(e)) { seen.add(e); io.observe(e); }
+    });
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
+  }, []);
 }
