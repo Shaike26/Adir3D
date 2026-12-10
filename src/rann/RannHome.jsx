@@ -145,7 +145,10 @@ export default function RannHome({ onBrief, onNext }) {
         <div className="rn-stage__grain" />
       </div>
       {/* the hand-over: a doorway opens in the film onto the first room of the walk */}
-      <div className="rn-portal" aria-hidden="true"><img src="./media/viz/v17.webp" alt="" width="1400" height="788" decoding="async" /></div>
+      <div className="rn-portal" aria-hidden="true"
+        style={{ WebkitMaskImage: 'url(./media/gate.svg)', maskImage: 'url(./media/gate.svg)' }}>
+        <img src="./media/viz/v17.webp" alt="" width="1400" height="788" decoding="async" />
+      </div>
       <Rail active={section} onGo={goTo} />
       <div className="rn-copy">
         {CHAPTERS.map((c, i) =>
