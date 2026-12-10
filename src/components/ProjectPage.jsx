@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../data.js';
 import { justify, useRowTarget } from './Justified.js';
+import { ReadAlong } from './Motion.jsx';
 
 const base = import.meta.env.BASE_URL;
 const src = (p, i) => `${base}media/proj/${p.img}${String(i + 1).padStart(2, '0')}.webp`;
@@ -28,7 +29,7 @@ export default function ProjectPage({ slug, onBrief }) {
 
   return (
     <article className="proj-page" aria-labelledby="pp-h">
-      <header className="pp-hero">
+      <header className="pp-hero" data-sp>
         <img className="pp-hero__img" src={src(p, 0)} alt={p.alts[0]} width="1600" height="1066" fetchpriority="high" />
         <div className="pp-hero__shade" />
         <div className="wrap pp-hero__copy">
@@ -42,12 +43,12 @@ export default function ProjectPage({ slug, onBrief }) {
       <section className="band band--paper">
         <div className="wrap pp-body">
           <div className="pp-text">
-            <p className="pp-lead" data-reveal>{p.lead}</p>
+            <ReadAlong className="pp-lead">{p.lead}</ReadAlong>
             {p.body.map((t, i) => <p key={i} data-reveal style={{ '--i': i + 1 }}>{t}</p>)}
           </div>
-          <aside className="pp-specs" aria-label="פרטי הפרויקט" data-reveal>
+          <aside className="pp-specs" aria-label="פרטי הפרויקט" data-sp>
             <dl>
-              {p.specs.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
+              {p.specs.map(([k, v], i) => (<div key={k} style={{ '--i': i }}><dt>{k}</dt><dd>{v}</dd></div>))}
             </dl>
             <button className="btn btn--dark gem" onClick={onBrief}>פרויקט דומה? בואו נדבר</button>
           </aside>
@@ -58,7 +59,7 @@ export default function ProjectPage({ slug, onBrief }) {
         <div className="wrap">
           <ul className="pp-gallery">
             {rows.map((row, r) => row.map(({ i, ar }, n) => (
-              <li key={i} data-reveal style={{ '--i': n, '--ar': ar, flexGrow: ar }} className={n === 0 ? 'pp-row-start' : undefined}>
+              <li key={i} data-sp style={{ '--i': n, '--ar': ar, flexGrow: ar }} className={n === 0 ? 'pp-row-start' : undefined}>
                 <button className="pp-shot" onClick={() => setOpen(i)} data-follow="הגדלה" aria-label={`הגדלה: ${p.alts[i]}`}>
                   <img src={src(p, i)} alt={p.alts[i]} loading="lazy" decoding="async" />
                 </button>
@@ -69,7 +70,7 @@ export default function ProjectPage({ slug, onBrief }) {
         </div>
       </section>
 
-      <a className="pp-next" href={`#p-${next.slug}`} data-follow="לפרויקט הבא">
+      <a className="pp-next" href={`#p-${next.slug}`} data-follow="לפרויקט הבא" data-sp>
         <img src={src(next, 0)} alt="" loading="lazy" decoding="async" />
         <span className="pp-next__shade" />
         <span className="wrap pp-next__copy">

@@ -443,3 +443,50 @@ html.a11y-still [data-reveal]{opacity:1 !important;transform:none !important}
 .a11y-still .bp{height:auto;--bp:1}
 .a11y-still .bp__stage{position:relative;height:auto;padding-block:clamp(72px,12vh,140px)}
 .a11y-still .bp__copy{opacity:1;translate:none}
+
+/* ───────── SCROLL CRAFT, ROUND 2: sections that only faded in ─────────
+   All driven by useScrollVars (--sp across the viewport, --spe over the entrance):
+   transform, opacity and clip-path only, a designed still state below. */
+/* read-along: words light up in reading order as the paragraph passes the middle of the screen */
+.read{--t:clamp(0,calc((var(--sp,1) - .14) / .36),1)}
+.read__w{opacity:calc(.2 + .8 * clamp(0,(var(--t) * (var(--n) + 5) - var(--w)) / 5,1))}
+.band--paper .read__w{opacity:calc(.16 + .84 * clamp(0,(var(--t) * (var(--n) + 5) - var(--w)) / 5,1))}
+/* services: each rule draws in from the right, the copy follows it */
+.services li{border-top:0;position:relative}
+.services li::before{content:"";position:absolute;top:0;right:0;left:0;height:1px;background:rgba(200,161,90,.55);transform-origin:100% 50%;
+  transform:scaleX(clamp(0,calc(var(--spe,1) * 1.7 - var(--i) * .18),1))}
+/* contact: ghost line drifts across, routes slide in one by one with their rules drawing */
+.contact{position:relative;overflow:clip}
+.contact__ghost{top:clamp(16px,3vw,40px);opacity:.5;transform:translate3d(calc((var(--sp,.5) - .5) * -30%),0,0);will-change:transform}
+.contact__grid,.contact .foot__base{position:relative}
+.routes li{border-bottom:0;position:relative;
+  opacity:clamp(0,calc(var(--spe,1) * 2.2 - var(--i) * .35),1);
+  translate:calc((1 - clamp(0,calc(var(--spe,1) * 2.2 - var(--i) * .35),1)) * -28px) 0}
+.routes li::after{content:"";position:absolute;bottom:0;right:0;left:0;height:1px;background:rgba(246,239,226,.16);transform-origin:100% 50%;
+  transform:scaleX(clamp(0,calc(var(--spe,1) * 1.8 - var(--i) * .25),1))}
+/* project hero: the photo sinks and grows a touch as you leave it, the title lifts away */
+.pp-hero{--l:clamp(0,calc((var(--sp,.53) - .53) / .47),1)}
+.pp-hero__img{translate:0 calc(var(--l) * 22%);scale:calc(1 + var(--l) * .08)}
+.pp-hero__copy{translate:0 calc(var(--l) * -70px);opacity:calc(1 - var(--l) * 1.3)}
+/* project specs: rows slide in from the right, their rules draw */
+.pp-specs div{border-bottom:0;position:relative;opacity:clamp(0,calc(var(--spe,1) * 2 - var(--i) * .2),1)}
+.pp-specs div::after{content:"";position:absolute;bottom:0;right:0;left:0;height:1px;background:rgba(29,24,18,.16);transform-origin:100% 50%;
+  transform:scaleX(clamp(0,calc(var(--spe,1) * 1.6 - var(--i) * .15),1))}
+/* project gallery: each photo unrolls downwards and drifts inside its frame */
+.pp-gallery li .pp-shot{clip-path:inset(0 0 calc((1 - clamp(0,calc(var(--spe,1) * 1.25 - var(--i) * .08),1)) * 42%) 0 round 14px)}
+.pp-gallery li .pp-shot img{translate:0 calc((var(--sp,.5) - .5) * -8%);scale:1.1}
+/* next project: the photo settles from a closer crop as it arrives, the title rises */
+.pp-next img{scale:calc(1.18 - var(--spe,1) * .18)}
+.pp-next__copy{translate:0 calc((1 - var(--spe,1)) * 40px);opacity:calc(.2 + .8 * var(--spe,1))}
+
+@media (prefers-reduced-motion:reduce){
+  .read__w,.band--paper .read__w,.routes li,.pp-specs div,.pp-hero__copy,.pp-next__copy{opacity:1;translate:none}
+  .services li::before,.routes li::after,.pp-specs div::after{transform:none}
+  .contact__ghost{transform:none}
+  .pp-hero__img,.pp-gallery li .pp-shot img,.pp-next img{translate:none;scale:1}
+  .pp-gallery li .pp-shot{clip-path:none}
+}
+html.a11y-still .read__w,html.a11y-still .routes li,html.a11y-still .pp-specs div,html.a11y-still .pp-hero__copy,html.a11y-still .pp-next__copy{opacity:1;translate:none}
+html.a11y-still .services li::before,html.a11y-still .routes li::after,html.a11y-still .pp-specs div::after,html.a11y-still .contact__ghost{transform:none}
+html.a11y-still .pp-hero__img,html.a11y-still .pp-gallery li .pp-shot img,html.a11y-still .pp-next img{translate:none;scale:1}
+html.a11y-still .pp-gallery li .pp-shot{clip-path:none}

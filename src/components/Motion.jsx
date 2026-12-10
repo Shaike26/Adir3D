@@ -121,3 +121,18 @@ export function useGemLive() {
     return () => { io.disconnect(); mo.disconnect(); };
   }, []);
 }
+
+/** Read-along text: each word lights up in turn as the paragraph scrolls through the
+ *  viewport. The paragraph carries data-sp; CSS maps --sp to a reading position and
+ *  every word's opacity from it, so there is no script per word. Screen readers get
+ *  the sentence unchanged (the words are plain inline spans). */
+export function ReadAlong({ as: Tag = 'p', className = '', children }) {
+  const words = String(children).split(/\s+/).filter(Boolean);
+  return (
+    <Tag className={`read ${className}`} data-sp style={{ '--n': words.length }}>
+      {words.map((w, i) => (
+        <span key={i} className="read__w" style={{ '--w': i }}>{w}{i < words.length - 1 ? ' ' : ''}</span>
+      ))}
+    </Tag>
+  );
+}

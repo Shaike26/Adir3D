@@ -1,4 +1,5 @@
 import { SERVICES, CONTACT } from '../data.js';
+import { ReadAlong } from './Motion.jsx';
 
 const base = import.meta.env.BASE_URL;
 
@@ -13,12 +14,10 @@ export function About() {
         <div>
           <p className="eyebrow" data-reveal>נעים להכיר</p>
           <h2 id="about-h" className="sec-title">אדיר <span>אסייג.</span></h2>
-          <p className="sec-lead">
-            מעצב פנים שמתכנן חללים מתוך הבנה של האנשים שחיים ועובדים בהם. הקים את הסטודיו ב־2019, בסמסטר האחרון
-            ללימודי עיצוב פנים ב־HIT חולון, והתחיל את דרכו בהדמיות אדריכליות. היום הוא משלב תכנון מדויק עם הצגה
-            ויזואלית חזקה.
-          </p>
-          <ul className="services">
+          <ReadAlong className="sec-lead">
+            {'מעצב פנים שמתכנן חללים מתוך הבנה של האנשים שחיים ועובדים בהם. הקים את הסטודיו ב־2019, בסמסטר האחרון ללימודי עיצוב פנים ב־HIT חולון, והתחיל את דרכו בהדמיות אדריכליות. היום הוא משלב תכנון מדויק עם הצגה ויזואלית חזקה.'}
+          </ReadAlong>
+          <ul className="services" data-sp>
             {SERVICES.map(([h, t], i) => (
               <li key={h} data-reveal style={{ '--i': i }}><h3>{h}</h3><p>{t}</p></li>
             ))}
@@ -32,6 +31,7 @@ export function About() {
 export function Contact({ onBrief }) {
   return (
     <footer className="contact band" id="contact" aria-labelledby="contact-h" data-sp>
+      <p className="ghost contact__ghost" aria-hidden="true">בואו נדבר · ספרו לי מה בונים · בואו נדבר</p>
       <div className="wrap contact__grid">
         <div>
           <p className="eyebrow">הפרויקט הבא</p>
@@ -39,10 +39,10 @@ export function Contact({ onBrief }) {
           <p className="sec-lead">כמה מילים על הפרויקט, ונקבע שיחת היכרות.</p>
           <button className="btn btn--gold gem gem--primary" onClick={onBrief}>שליחת בריף בוואטסאפ</button>
         </div>
-        <ul className="routes">
-          <li><span>טלפון</span><a href={`tel:${CONTACT.tel}`}><bdi dir="ltr">{CONTACT.phone}</bdi></a></li>
-          <li><span>וואטסאפ</span><a href={`https://wa.me/${CONTACT.wa}`} target="_blank" rel="noopener noreferrer">שליחת הודעה</a></li>
-          <li><span>אינסטגרם</span><a href={`https://instagram.com/${CONTACT.instagram}`} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">@{CONTACT.instagram}</bdi></a></li>
+        <ul className="routes" data-sp>
+          <li style={{ '--i': 0 }}><span>טלפון</span><a href={`tel:${CONTACT.tel}`}><bdi dir="ltr">{CONTACT.phone}</bdi></a></li>
+          <li style={{ '--i': 1 }}><span>וואטסאפ</span><a href={`https://wa.me/${CONTACT.wa}`} target="_blank" rel="noopener noreferrer">שליחת הודעה</a></li>
+          <li style={{ '--i': 2 }}><span>אינסטגרם</span><a href={`https://instagram.com/${CONTACT.instagram}`} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">@{CONTACT.instagram}</bdi></a></li>
         </ul>
       </div>
       <div className="wrap foot__base">
