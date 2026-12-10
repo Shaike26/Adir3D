@@ -19,35 +19,8 @@ function Shot({ it, warm }) {
   );
 }
 
-/** A muted loop that plays only while on screen (and never under reduced motion). */
-function Loop({ it }) {
-  const v = useRef(null);
-  useEffect(() => {
-    const el = v.current;
-    if (!el) return;
-    // play only while mostly on screen: several loops decoding at once was the gallery's biggest per-frame cost
-    const io = new IntersectionObserver(([e]) => {
-      if (e.intersectionRatio >= 0.6 && !still()) { el.play().catch(() => {}); } else { el.pause(); }
-    }, { threshold: [0, 0.6] });
-    io.observe(el);
-    const vis = () => { if (document.hidden) el.pause(); };
-    document.addEventListener('visibilitychange', vis);
-    return () => { io.disconnect(); document.removeEventListener('visibilitychange', vis); };
-  }, []);
-  return <video ref={v} src={src(it)} poster={poster(it)} muted loop playsInline preload="none" aria-hidden="true" />;
-}
-
-/* Tiles are dealt in groups of three so every filter ends on a full row.
-   Wide screens (3 columns): a large tile with two beside it, then a row of
-   three, then the large tile on the other side; a remainder becomes one
-   panorama or a wide + small pair. Tablets (2 columns): the first of each
-   group runs full width. */
-function shape(i, n) {
-  const g = Math.floor(i / 3), j = i % 3, rest = n % 3, tail = i >= n - rest;
-  if (tail) return rest === 1 ? 't3-p t2-f' : j === 0 ? 't3-w' : '';
-  const c3 = j === 0 ? (g % 4 === 0 ? 't3-bs' : g % 4 === 2 ? 't3-be' : '') : '';
-  return `${c3}${j === 0 ? ' t2-f' : ''}`.trim();
-}
+const GAP = 520;          // depth between two photos along the corridor, in px of 3D space
+const SPAN = 0.34;        // screens of scroll per photo
 
 export default function Viz() {
   // the opening film announces when its first pass is in; the gallery's photos (about 2 MB)
@@ -75,35 +48,50 @@ export default function Viz() {
     if (e.key === 'ArrowRight') { e.preventDefault(); step(-1); }
   };
   const item = open >= 0 ? list[open] : null;
+  const H = +(1.6 + list.length * SPAN).toFixed(2);       // section height in screens (pinned corridor)
+  const travel = (list.length + 1.2) * GAP;               // how far the camera walks
 
   return (
-    <section className="viz band" id="viz" aria-labelledby="viz-h" data-sp>
-      <p className="ghost viz__ghost" aria-hidden="true">הדמיות · אדריכלות · פנים · וידאו</p>
-      <div className="wrap">
-        <header className="sec-head" data-reveal>
-          <p className="eyebrow">הדמיות נבחרות</p>
+    <section className="viz cor" id="viz" aria-labelledby="viz-h" data-sp data-room="02"
+      style={{ '--H': H, '--travel': travel }}>
+      <div className="cor__stage">
+        {/* the room seen through the film's doorway: full screen at first, then the far end of the corridor */}
+        <div className="cor__entry" aria-hidden="true"><img src={`${base}media/viz/v17.webp`} alt="" width="1400" height="788" /></div>
+        <div className="cor__scene">
+          {/* a drafting perspective of the corridor: floor, ceiling and wall lines meeting at the vanishing point.
+              Flat SVG, drawn once: long 3D planes were huge textures that dropped frames */}
+          <svg className="cor__lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><line x1="720" y1="432" x2="0" y2="900" /><line x1="720" y1="432" x2="0" y2="0" /><line x1="720" y1="432" x2="200" y2="900" /><line x1="720" y1="432" x2="200" y2="0" /><line x1="720" y1="432" x2="420" y2="900" /><line x1="720" y1="432" x2="420" y2="0" /><line x1="720" y1="432" x2="1020" y2="900" /><line x1="720" y1="432" x2="1020" y2="0" /><line x1="720" y1="432" x2="1240" y2="900" /><line x1="720" y1="432" x2="1240" y2="0" /><line x1="720" y1="432" x2="1440" y2="900" /><line x1="720" y1="432" x2="1440" y2="0" /><line x1="677" y1="460" x2="763" y2="460" /><line x1="677" y1="406" x2="763" y2="406" /><line x1="634" y1="488" x2="806" y2="488" /><line x1="634" y1="380" x2="806" y2="380" /><line x1="576" y1="526" x2="864" y2="526" /><line x1="576" y1="346" x2="864" y2="346" /><line x1="497" y1="577" x2="943" y2="577" /><line x1="497" y1="298" x2="943" y2="298" /><line x1="389" y1="647" x2="1051" y2="647" /><line x1="389" y1="233" x2="1051" y2="233" /><line x1="245" y1="741" x2="1195" y2="741" /><line x1="245" y1="147" x2="1195" y2="147" /><line x1="58" y1="863" x2="1382" y2="863" /><line x1="58" y1="35" x2="1382" y2="35" /><line x1="634" y1="380" x2="634" y2="488" /><line x1="806" y1="380" x2="806" y2="488" /><line x1="576" y1="346" x2="576" y2="526" /><line x1="864" y1="346" x2="864" y2="526" /><line x1="497" y1="298" x2="497" y2="577" /><line x1="943" y1="298" x2="943" y2="577" /><line x1="389" y1="233" x2="389" y2="647" /><line x1="1051" y1="233" x2="1051" y2="647" /><line x1="245" y1="147" x2="245" y2="741" /><line x1="1195" y1="147" x2="1195" y2="741" /><line x1="58" y1="35" x2="58" y2="863" /><line x1="1382" y1="35" x2="1382" y2="863" /></svg>
+          <div className="cor__world">
+            <ul className="cor__list" aria-live="polite">
+              {list.map((it, i) => (
+                <li key={it.id} className={`cor__item tile--${it.cat}`}
+                  style={{ '--z': (i + 1) * GAP, '--side': i % 2 ? 1 : -1, '--dy': [(-4), 3, (-1), 5, (-6), 1][i % 6], '--ph': it.ph }}>
+                  <button className="cor__btn" data-follow={it.video ? 'צפייה' : 'הגדלה'} onClick={() => setOpen(i)} aria-label={`הגדלה: ${it.alt}`}>
+                    {it.video
+                      ? <img src={poster(it)} alt={it.alt} loading={warm ? 'eager' : 'lazy'} decoding="async" width="1280" height="720" />
+                      : <Shot it={it} warm={warm} />}
+                    {it.video && <span className="tile__tag">וידאו</span>}
+                    <span className="cor__no" aria-hidden="true"><bdi dir="ltr">{String(i + 1).padStart(2, '0')}</bdi></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <span className="cor__fog" aria-hidden="true" />
+        </div>
+        <header className="cor__head">
+          <p className="eyebrow">הדמיות נבחרות · מסדרון הגלריה</p>
           <h2 id="viz-h" className="sec-title">כל פרויקט, <span>לפני שהוא קם.</span></h2>
           <p className="sec-lead">הדמיות פנים וחוץ, סרטוני אנימציה וסיורים וירטואליים, לאדריכלים, ליזמים, לשיווק נדל״ן וללקוחות פרטיים.</p>
         </header>
-
-        <div className="filters" role="group" aria-label="סינון לפי סוג">
+        <div className="filters cor__filters" role="group" aria-label="סינון לפי סוג">
           {CATS.map(([k, label]) => (
             <button key={k} className={`filter${cat === k ? ' filter--on' : ''}`} aria-pressed={cat === k} onClick={() => setCat(k)}>
               {label}
             </button>
           ))}
         </div>
-
-        <ul className="grid" aria-live="polite">
-          {list.map((it, i) => (
-            <li key={it.id} className={`tile tile--${it.cat} ${shape(i, list.length)}`} style={{ '--i': i % 6, '--ph': it.ph }} data-sp>
-              <button className="tile__btn" data-follow={it.video ? 'צפייה' : 'הגדלה'} onClick={() => setOpen(i)} aria-label={`הגדלה: ${it.alt}`}>
-                {it.video ? <Loop it={it} /> : <Shot it={it} warm={warm} />}
-                {it.video && <span className="tile__tag">וידאו</span>}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="cor__meter" aria-hidden="true"><i /><span>{list.length} הדמיות</span></div>
       </div>
 
       <dialog ref={dlg} className="lightbox" aria-label={item?.alt || 'הדמיה'} onClose={() => setOpen(-1)} onKeyDown={onKey}>

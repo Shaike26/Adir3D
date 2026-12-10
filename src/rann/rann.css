@@ -132,9 +132,9 @@
 /* hand-over: the gallery sheet rises over the last 30vh of the film while the
    terrace eases back and dims (the last 6% of the film's 500vh of scroll) */
 .rn{--rn-p:0;--rn-exit:clamp(0,calc((var(--rn-p) - .94) / .06),1)}
-.rn-sticky{transform:scale(calc(1 - .06 * var(--rn-exit)));transform-origin:50% 30%;will-change:transform}
-.rn-sticky::after{content:"";position:absolute;inset:0;z-index:45;background:#0b0703;opacity:calc(.6 * var(--rn-exit));pointer-events:none}
-.rn-after .viz{margin-top:-30vh;border-radius:32px 32px 0 0;z-index:2}
+
+.rn-sticky::after{content:"";position:absolute;inset:0;z-index:45;background:#0b0703;pointer-events:none}
+
 /* the copy clears out before the sheet's edge can reach it, so nothing is ever sliced */
 .rn-copy{opacity:calc(1 - var(--rn-exit) * 3);transform:translate3d(0,calc(var(--rn-exit) * -36px),0)}
 /* the last chapter sits above the band the sheet covers (30vh, 20vh on phones) */
@@ -173,7 +173,7 @@ html{overflow-x:clip}
   .tile .tile__btn:hover img,.tile .tile__btn:hover video{transform:none;scale:1.16}
 }
 @media (max-width:860px){
-  .rn-after .viz{margin-top:-20vh}
+
   .rn-ch--footer{padding-bottom:calc(20vh + 24px)}
   .ghost{font-size:clamp(64px,22vw,120px)}
 }

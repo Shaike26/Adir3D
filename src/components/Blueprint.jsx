@@ -14,7 +14,7 @@ const LEVELS = [[155, 'גג'], [365, 'קומה א׳'], [497, 'קרקע']];
  */
 export default function Blueprint() {
   return (
-    <section className="bp" aria-labelledby="bp-h" data-sp>
+    <section className="bp" aria-labelledby="bp-h" data-sp data-room="03">
       <div className="bp__stage">
         <div className="bp__copy">
           <p className="eyebrow">מהקו הראשון להדמיה</p>

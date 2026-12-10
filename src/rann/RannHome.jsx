@@ -128,7 +128,7 @@ export default function RannHome({ onBrief, onNext }) {
   const side = CHAPTERS[section]?.side ?? 'right';
 
   return (
-    <div className="rn" ref={trackRef}>
+    <div className="rn" ref={trackRef} data-room="01">
       <Preloader pct={loadPct} done={isReady} />
       <Nav stuck={stuck} onGo={goTo} onBrief={onBrief} />
       {/* sticky, not fixed: the film holds the screen for the length of the track, then the page carries on below */}
@@ -144,6 +144,8 @@ export default function RannHome({ onBrief, onNext }) {
         <div className="rn-stage__vignette" />
         <div className="rn-stage__grain" />
       </div>
+      {/* the hand-over: a doorway opens in the film onto the first room of the walk */}
+      <div className="rn-portal" aria-hidden="true"><img src="./media/viz/v17.webp" alt="" width="1400" height="788" decoding="async" /></div>
       <Rail active={section} onGo={goTo} />
       <div className="rn-copy">
         {CHAPTERS.map((c, i) =>

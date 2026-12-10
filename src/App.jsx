@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Nav from './components/Nav.jsx';
 import Viz from './components/Viz.jsx';
 import Blueprint from './components/Blueprint.jsx';
+import Wayfinder from './components/Wayfinder.jsx';
 import Showcase from './components/Showcase.jsx';
 import ProjectPage from './components/ProjectPage.jsx';
 import { About, Contact } from './components/Sections.jsx';
@@ -54,6 +55,7 @@ export default function App() {
       </main>
       <Contact onBrief={open} />
       <Brief open={brief} onClose={() => setBrief(false)} />
+      {view === 'home' && <Wayfinder />}
       <A11yMenu />
       <FollowLabel />
     </>

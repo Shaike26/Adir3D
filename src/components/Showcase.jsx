@@ -9,10 +9,10 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const ease = (t) => 1 - Math.pow(1 - t, 3); // ease-out cubic for each wipe
 
 /**
- * "חללים עם משמעות": a pinned showcase. Each project gets one screen of scroll;
- * its photograph wipes in over the previous one from the right (the reading
- * direction) while settling from a slight zoom, and the copy beside it changes.
- * Under reduced motion the photographs switch without the wipe or the zoom.
+ * "חללים עם משמעות": a pinned showcase, the walk's row of doors. Each project gets one
+ * screen of scroll; its photograph is a pair of door leaves that swing open on their outer
+ * hinges to let you through to the next project, which settles from a step back behind them.
+ * Under reduced motion the photographs simply switch.
  */
 export default function Showcase() {
   const sec = useRef(null);
@@ -43,12 +43,13 @@ export default function Showcase() {
       let active = 0;
       figs.current.forEach((el, i) => {
         if (!el) return;
-        let t = i === 0 ? 1 : clamp((pos - (i - 1)) / 0.85, 0, 1);
-        if (t >= 0.5) active = i; // the copy changes as the new photograph passes halfway
-        if (quick) t = t >= 0.5 ? 1 : 0;
-        const e = ease(t);
-        el.style.setProperty('--wipe', ((1 - e) * 100).toFixed(2) + '%');
-        el.style.setProperty('--zoom', quick ? 1 : (1.14 - 0.14 * e).toFixed(4));
+        // a project's doors open as you move on to the next one; the next waits behind, a step back
+        let o = clamp((pos - i) / 0.85, 0, 1);            // how far this project's doors have opened
+        let t = i === 0 ? 1 : clamp((pos - (i - 1)) / 0.85, 0, 1); // how far we have walked up to it
+        if (t >= 0.5) active = i; // the copy changes as the doors pass halfway
+        if (quick) { o = o >= 0.5 ? 1 : 0; t = t >= 0.5 ? 1 : 0; }
+        el.style.setProperty('--open', ease(o).toFixed(4));
+        el.style.setProperty('--zoom', quick ? 1 : (1.16 - 0.16 * ease(t)).toFixed(4));
       });
       s.style.setProperty('--show-p', (pos / (PROJECTS.length - 1)).toFixed(4));
       if (active !== lastK) { lastK = active; setK(active); }
@@ -77,7 +78,7 @@ export default function Showcase() {
   }, []);
 
   return (
-    <section ref={sec} className="show" id="projects" aria-labelledby="show-h">
+    <section ref={sec} className="show" id="projects" aria-labelledby="show-h" data-room="04">
       <div className="show__stage">
         <div className="show__grid">
           <div className="show__copy">
@@ -103,8 +104,14 @@ export default function Showcase() {
           <div className="show__media">
             {PROJECTS.map((p, i) => (
               <a key={p.slug} href={`#p-${p.slug}`} className="show__fig" ref={(el) => (figs.current[i] = el)}
-                data-follow="לפרויקט" tabIndex={-1} aria-hidden={k !== i}>
-                <img src={`${base}media/proj/${p.img}01.webp`} alt={`${p.title}, ${p.place}`} loading={i ? 'lazy' : 'eager'} decoding="async" width="1600" height="1066" />
+                data-follow="לפרויקט" tabIndex={-1} aria-hidden={k !== i} style={{ zIndex: PROJECTS.length - i }}>
+                {/* the photograph is cut down the middle into two door leaves, each hinged on its outer edge */}
+                <span className="show__leaf show__leaf--r">
+                  <img src={`${base}media/proj/${p.img}01.webp`} alt={`${p.title}, ${p.place}`} loading={i ? 'lazy' : 'eager'} decoding="async" width="1600" height="1066" />
+                </span>
+                <span className="show__leaf show__leaf--l" aria-hidden="true">
+                  <img src={`${base}media/proj/${p.img}01.webp`} alt="" loading={i ? 'lazy' : 'eager'} decoding="async" width="1600" height="1066" />
+                </span>
               </a>
             ))}
           </div>
