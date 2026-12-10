@@ -1,5 +1,5 @@
 import { SERVICES, CONTACT } from '../data.js';
-import { ReadAlong } from './Motion.jsx';
+import { KineticTitle, ReadAlong } from './Motion.jsx';
 
 const base = import.meta.env.BASE_URL;
 
@@ -8,12 +8,16 @@ export function About() {
     <section className="about band" id="about" aria-labelledby="about-h" data-sp>
       <p className="ghost about__ghost" aria-hidden="true">אדיר אסייג · עיצוב פנים · הדמיות</p>
       <div className="wrap about__grid">
-        <div className="about__media" data-sp>
-          <img className="about__img" src={`${base}media/proj/adir.webp`} alt="אדיר אסייג, מעצב פנים, יושב על ספה ורודה" loading="lazy" decoding="async" width="1200" height="1500" />
+        <div className="about__figure" data-sp>
+          <span className="about__frame" aria-hidden="true" />
+          <div className="about__media">
+            <img className="about__img" src={`${base}media/proj/adir.webp`} alt="אדיר אסייג, מעצב פנים, יושב על ספה ורודה" loading="lazy" decoding="async" width="1200" height="1500" />
+          </div>
+          <span className="about__tag" aria-hidden="true">סטודיו · מאז 2019</span>
         </div>
         <div>
-          <p className="eyebrow" data-reveal>נעים להכיר</p>
-          <h2 id="about-h" className="sec-title">אדיר <span>אסייג.</span></h2>
+          <p className="eyebrow eyebrow--rule">נעים להכיר</p>
+          <KineticTitle id="about-h" lines={[['אדיר'], ['אסייג.', true]]} />
           <ReadAlong className="sec-lead">
             {'מעצב פנים שמתכנן חללים מתוך הבנה של האנשים שחיים ועובדים בהם. הקים את הסטודיו ב־2019, בסמסטר האחרון ללימודי עיצוב פנים ב־HIT חולון, והתחיל את דרכו בהדמיות אדריכליות. היום הוא משלב תכנון מדויק עם הצגה ויזואלית חזקה.'}
           </ReadAlong>
@@ -32,12 +36,13 @@ export function Contact({ onBrief }) {
   return (
     <footer className="contact band" id="contact" aria-labelledby="contact-h" data-sp>
       <p className="ghost contact__ghost" aria-hidden="true">בואו נדבר · ספרו לי מה בונים · בואו נדבר</p>
+      <span className="contact__glow" aria-hidden="true" />
       <div className="wrap contact__grid">
-        <div>
-          <p className="eyebrow">הפרויקט הבא</p>
-          <h2 id="contact-h" className="sec-title">ספרו לי <span>מה בונים.</span></h2>
-          <p className="sec-lead">כמה מילים על הפרויקט, ונקבע שיחת היכרות.</p>
-          <button className="btn btn--gold gem gem--primary" onClick={onBrief}>שליחת בריף בוואטסאפ</button>
+        <div className="contact__main">
+          <p className="eyebrow eyebrow--rule">הפרויקט הבא</p>
+          <KineticTitle id="contact-h" className="sec-title contact__title" lines={[['ספרו לי'], ['מה בונים.', true]]} />
+          <p className="sec-lead contact__lead">כמה מילים על הפרויקט, ונקבע שיחת היכרות.</p>
+          <div className="contact__cta"><button className="btn btn--gold gem gem--primary" onClick={onBrief}>שליחת בריף בוואטסאפ</button></div>
         </div>
         <ul className="routes" data-sp>
           <li style={{ '--i': 0 }}><span>טלפון</span><a href={`tel:${CONTACT.tel}`}><bdi dir="ltr">{CONTACT.phone}</bdi></a></li>

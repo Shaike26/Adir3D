@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 
 const still = () =>
   document.documentElement.classList.contains('a11y-still') ||
@@ -134,5 +134,25 @@ export function ReadAlong({ as: Tag = 'p', className = '', children }) {
         <span key={i} className="read__w" style={{ '--w': i }}>{w}{i < words.length - 1 ? ' ' : ''}</span>
       ))}
     </Tag>
+  );
+}
+
+/** Kinetic heading: every word rises out of its own mask in turn as the nearest [data-sp]
+ *  ancestor enters (--spe). lines: [[text, gold?], ...]; each entry is one line. */
+export function KineticTitle({ id, className = 'sec-title', lines }) {
+  let k = 0;
+  return (
+    <h2 id={id} className={`${className} kt`}>
+      {lines.map(([text, gold], li) => (
+        <span key={li} className={`kt__line${gold ? ' kt__line--gold' : ''}`}>
+          {text.split(' ').map((w, wi, all) => (
+            <Fragment key={wi}>
+              <span className="kt__w"><span className="kt__in" style={{ '--k': k++ }}>{w}</span></span>
+              {wi < all.length - 1 ? ' ' : null}
+            </Fragment>
+          ))}
+        </span>
+      ))}
+    </h2>
   );
 }

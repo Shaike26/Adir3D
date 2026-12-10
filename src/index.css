@@ -490,3 +490,43 @@ html.a11y-still .read__w,html.a11y-still .routes li,html.a11y-still .pp-specs di
 html.a11y-still .services li::before,html.a11y-still .routes li::after,html.a11y-still .pp-specs div::after,html.a11y-still .contact__ghost{transform:none}
 html.a11y-still .pp-hero__img,html.a11y-still .pp-gallery li .pp-shot img,html.a11y-still .pp-next img{translate:none;scale:1}
 html.a11y-still .pp-gallery li .pp-shot{clip-path:none}
+
+/* ───────── SCROLL CRAFT, ROUND 3: About and Contact ───────── */
+/* kinetic headings: each word rises out of its own mask, in reading order */
+.kt{display:flex;flex-direction:column}
+.kt__line{display:block}
+.kt__line--gold{color:var(--gold-lt)}
+.kt__w{display:inline-block;overflow:clip;padding-block:.06em .12em;margin-block:-.06em -.12em;vertical-align:bottom}
+.kt__in{display:inline-block;translate:0 calc((1 - clamp(0,calc(var(--spe,1) * 1.9 - var(--k) * .22),1)) * 110%)}
+/* eyebrows with a rule that draws in before the words */
+.eyebrow--rule{display:flex;align-items:center;gap:12px}
+.eyebrow--rule::before{content:"";width:42px;height:1px;background:var(--gold);transform-origin:100% 50%;transform:scaleX(clamp(0,calc(var(--spe,1) * 2),1))}
+/* About: the portrait zooms out of a close crop inside its opening arch, an offset gold frame
+   slides into register behind it, a small tag rides up the side */
+.about__figure{position:relative}
+.about__frame{position:absolute;inset:0;border:1px solid rgba(200,161,90,.55);border-radius:16px;
+  translate:calc((1 - var(--spe,1)) * -46px + 18px) calc((1 - var(--spe,1)) * 46px + 18px);opacity:clamp(0,calc(var(--spe,1) * 1.6 - .2),1)}
+.about__media{position:relative}
+.about__media .about__img{scale:calc(1.22 - var(--spe,1) * .12)}
+.about__tag{position:absolute;top:24px;left:-14px;padding:7px 14px;border-radius:999px;background:var(--ink);border:1px solid rgba(200,161,90,.45);font-size:13px;letter-spacing:.06em;color:var(--gold-lt);
+  translate:0 calc((.5 - var(--sp,.5)) * 140px);opacity:clamp(0,calc(var(--spe,1) * 2 - .8),1)}
+/* Contact: the section rises from beneath the one above (its content travels up slower than the
+   page), a warm light climbs with it, the brief button lifts in last */
+.contact__glow{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 55% at 50% calc(110% - var(--sp,.5) * 70%),rgba(200,161,90,.16),transparent 70%)}
+.contact__grid{translate:0 calc((1 - var(--spe,1)) * -90px)}
+.contact__lead{opacity:clamp(0,calc(var(--spe,1) * 2 - .9),1);translate:0 calc((1 - clamp(0,calc(var(--spe,1) * 2 - .9),1)) * 18px)}
+.contact__cta{opacity:clamp(0,calc(var(--spe,1) * 2.2 - 1.2),1);translate:0 calc((1 - clamp(0,calc(var(--spe,1) * 2.2 - 1.2),1)) * 26px)}
+.about{box-shadow:0 30px 60px -20px rgba(0,0,0,.65);z-index:1}
+@media (max-width:860px){ .about__tag{left:10px} .about__frame{display:none} }
+
+@media (prefers-reduced-motion:reduce){
+  .kt__in,.contact__grid,.contact__lead,.contact__cta,.about__frame,.about__tag{translate:none;opacity:1}
+  .about__frame{translate:18px 18px}
+  .eyebrow--rule::before{transform:none}
+  .about__media .about__img{scale:1.1}
+}
+html.a11y-still .kt__in,html.a11y-still .contact__grid,html.a11y-still .contact__lead,html.a11y-still .contact__cta,html.a11y-still .about__tag{translate:none;opacity:1}
+html.a11y-still .about__frame{translate:18px 18px;opacity:1}
+html.a11y-still .eyebrow--rule::before{transform:none}
+html.a11y-still .about__media .about__img{scale:1.1}
