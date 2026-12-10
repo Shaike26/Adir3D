@@ -26,7 +26,7 @@ export default function Wayfinder() {
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (n === '01' ? 0 : 2), behavior: still ? 'auto' : 'smooth' });
   };
   return (
-    <nav className={`way${room !== '01' ? ' way--on' : ''}`} aria-label="מפת הסיור">
+    <nav className={`way${room !== '01' && room !== '06' ? ' way--on' : ''}`} aria-label="מפת הסיור">
       <ol className="way__plan">
         {ROOMS.map(([n, label]) => (
           <li key={n}><button className={`way__room${n === room ? ' is-here' : ''}${n < room ? ' is-past' : ''}`} onClick={() => go(n)} aria-current={n === room ? 'location' : undefined} aria-label={`${n} ${label}`} /></li>

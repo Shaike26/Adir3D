@@ -1,3 +1,4 @@
+import { LogoMark } from './Logo.jsx';
 import { useEffect, useState } from 'react';
 
 const LINKS = [['#viz', 'הדמיות'], ['#projects', 'פרויקטים'], ['#about', 'אודות']];
@@ -18,8 +19,9 @@ export default function Nav({ onBrief }) {
     <>
       <header className={`nav${stuck ? ' nav--stuck' : ''}`}>
         <a className="nav__mark" href="#top" aria-label="סטודיו אדיר אסייג, לראש העמוד">
-          <span className="nav__name">אדיר אסייג</span>
-          <span className="nav__sub">עיצוב פנים והדמיות</span>
+          <LogoMark className="nav__logo" />
+          <span className="nav__type"><span className="nav__name">אדיר אסייג</span>
+          <span className="nav__sub">עיצוב פנים והדמיות</span></span>
         </a>
         <nav className="nav__links" aria-label="ראשי">
           {LINKS.map(([h, l]) => <a key={h} href={h}>{l}</a>)}

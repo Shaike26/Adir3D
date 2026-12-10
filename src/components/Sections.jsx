@@ -1,5 +1,6 @@
 import { SERVICES, CONTACT } from '../data.js';
 import { KineticTitle, ReadAlong } from './Motion.jsx';
+import { Logo } from './Logo.jsx';
 
 const base = import.meta.env.BASE_URL;
 
@@ -55,7 +56,8 @@ export function Contact({ onBrief }) {
         </ul>
       </div>
       <div className="wrap foot__base">
-        <span>© סטודיו אדיר אסייג · עיצוב פנים והדמיות</span>
+        <Logo className="foot__logo" sub="עיצוב פנים והדמיות" />
+        <span>© 2026 סטודיו אדיר אסייג</span>
         <span className="credit">עוצב על ידי <a href="https://shai-designs.app" target="_blank" rel="noopener">Shai-designs.app</a></span>
       </div>
     </footer>

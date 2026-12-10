@@ -537,23 +537,29 @@ html.a11y-still .about__media .about__img{scale:1.1}
    and the front door (contact). Everything is driven by useScrollVars (--sp / --spe) and the
    film's --rn-p; transform, opacity and clip-path only. Still states at the end. */
 
-/* ── 01 → 02 threshold: the camera pushes into the film, an arched doorway opens to full screen ── */
-.rn{--q:clamp(0,calc((var(--rn-p) - .93) / .07),1)}
+/* ── 01 → 02 threshold: into the light ──
+   The film ends on the terrace facing the setting sun. Over the last stretch of the track the camera
+   pushes toward the sun, its glow swells until warm light floods the screen, and as the light clears
+   the first room of the walk is there, settling as if your eyes were adjusting. Opacity and transform
+   only, so it can't stutter; the track is longer to give it room (rann.css). */
+.rn{height:calc(5 * 100vh + 190vh);--q:clamp(0,calc((var(--rn-p) - .86) / .14),1)}
 .rn-sticky{transform:none}
-.rn-stage{transform:scale(calc(1 + var(--q) * .45));transform-origin:50% 58%}
-.rn-sticky::after{opacity:calc(.55 * var(--q))}
-/* the gate: the palace's own cusped arch (public/media/gate.svg), opening in the middle of the film and
-   growing until its doorway is the whole screen; the room behind stays put, like walking through */
-.rn{--S:calc(1 + var(--q) * var(--q) * var(--q) * 16);--gw:min(15vw,25vh)}
-/* the mask grows, not the picture: the room stays sharp and still while the doorway widens around it */
-.rn-portal{position:absolute;inset:0;z-index:46;pointer-events:none;
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-  -webkit-mask-size:calc(var(--gw) * var(--S)) calc(var(--gw) * var(--S) * 2.243);mask-size:calc(var(--gw) * var(--S)) calc(var(--gw) * var(--S) * 2.243);
-  -webkit-mask-position:calc(50vw - var(--gw) * var(--S) / 2) calc(58vh - var(--q) * 8vh - var(--gw) * var(--S) * 1.1215);
-  mask-position:calc(50vw - var(--gw) * var(--S) / 2) calc(58vh - var(--q) * 8vh - var(--gw) * var(--S) * 1.1215);
-  opacity:clamp(0,calc(var(--q) * 7),1)}
-.rn-portal img{width:100%;height:100%;object-fit:cover;scale:calc(1.1 - var(--q) * .1)}
-.rn-portal::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 70%,transparent 30%,rgba(11,7,3,.5));opacity:calc(1 - var(--q))}
+.rn-stage{transform:scale(calc(1 + var(--q) * .38));transform-origin:48% 44%}
+.rn-sticky::after{opacity:calc(.35 * clamp(0,calc(var(--q) * 2),1))}
+.rn-copy{opacity:calc(1 - clamp(0,calc(var(--q) * 4),1));transform:translate3d(0,calc(var(--q) * -40px),0)}
+.rn-sun{position:absolute;inset:-25%;z-index:48;pointer-events:none;
+  background:radial-gradient(circle at 48% 44%,#fffaf0 0%,#ffe2a8 12%,rgba(255,196,120,.75) 26%,rgba(255,170,90,.32) 44%,rgba(255,160,80,0) 64%);
+  transform:scale(calc(.35 + var(--q) * 2.4));transform-origin:48% 44%;
+  opacity:calc(clamp(0,calc(var(--q) / .4),1) * (1 - clamp(0,calc((var(--q) - .62) / .3),1)))}
+/* the white-out: full warm light at the peak */
+.rn-sun::after{content:"";position:absolute;inset:0;background:#fff3dc;
+  opacity:min(clamp(0,calc((var(--q) - .32) / .2),1),clamp(0,calc((.86 - var(--q)) / .24),1))}
+.rn-portal{position:absolute;inset:0;z-index:47;pointer-events:none;overflow:hidden;opacity:clamp(0,calc((var(--q) - .48) / .2),1)}
+.rn-portal img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.14 - var(--q) * .14))}
+/* the corridor's heading wash, faded in so the hand-over to the next section is seamless */
+.rn-portal::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(270deg,rgba(11,7,3,.86) 0%,rgba(11,7,3,.62) 32%,rgba(11,7,3,.18) 62%,transparent 80%),
+             linear-gradient(0deg,rgba(11,7,3,.35),transparent 40%);opacity:clamp(0,calc((var(--q) - .8) / .2),1)}
 .rn-after .viz{margin-top:0;border-radius:0;box-shadow:none}
 .rn-after .viz::before{display:none}
 .viz{margin-top:0;border-radius:0;box-shadow:none}
@@ -597,6 +603,7 @@ html.a11y-still .about__media .about__img{scale:1.1}
 .cor__head{position:absolute;z-index:3;top:clamp(84px,12vh,120px);right:var(--pad);max-width:min(560px,90vw);
   transform:translate3d(0,calc((1 - var(--e1)) * 34vh),0) scale(calc(1.12 - var(--e1) * .12));transform-origin:100% 0;
   text-shadow:0 1px 2px rgba(11,7,3,.6),0 2px 30px rgba(11,7,3,.9)}
+.cor__head{opacity:clamp(0,calc(var(--pp) * 28),1)}
 .cor__head .sec-lead{opacity:calc(1 - var(--walk) * 4)}
 .cor__filters{position:absolute;z-index:3;bottom:clamp(20px,4vh,40px);right:var(--pad);margin:0;opacity:var(--e1)}
 .cor__meter{position:absolute;z-index:3;bottom:clamp(30px,5vh,52px);left:var(--pad);display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(246,239,226,.66);opacity:var(--e1)}
@@ -611,25 +618,22 @@ html.a11y-still .about__media .about__img{scale:1.1}
   .cor__meter{display:none}
 }
 
-/* ── 04 the doors: each project's photograph is a pair of leaves that swing open onto the next ──
-   The leaves fade as they turn past ~45°, so no edge-on strip is left at the sides, and they overlap
-   by a pixel so no seam shows down the middle while closed. */
-.show__media{perspective:1800px;perspective-origin:50% 50%;background:#1a120a}
-.show__fig{clip-path:none;--open:0;transform-style:preserve-3d;pointer-events:none;
-  visibility:visible;opacity:calc(1 - clamp(0,calc((var(--open) - .32) / .26),1))}
+/* ── 04 the doors: each project's photograph is a pair of sliding (pocket) doors that part down the
+   middle onto the next project. Pure translate on opaque leaves: no 3D, no fading, nothing to ghost. ── */
+.show__media{background:#1a120a}
+.show__fig{clip-path:none;--open:0;pointer-events:none;opacity:calc(1 - clamp(0,calc((var(--open) - .985) * 70),1))}
 .show__fig[aria-hidden="false"]{pointer-events:auto}
 .show__fig:first-child{clip-path:none}
-.show__leaf{position:absolute;top:0;bottom:0;width:calc(50% + 2px);overflow:hidden;backface-visibility:hidden;
-  transform-origin:var(--hinge) 50%}
-.show__leaf--r{right:0;--hinge:100%;transform:rotateY(calc(var(--open) * 78deg))}
-.show__leaf--l{left:0;--hinge:0%;transform:rotateY(calc(var(--open) * -78deg))}
-.show__leaf img{position:absolute;top:0;width:calc(200% - 4px);height:100%;max-width:none;object-fit:cover;transform:scale(var(--zoom));transform-origin:50% 50%}
+.show__leaf{position:absolute;top:0;bottom:0;width:calc(50% + 1px);overflow:hidden;will-change:transform}
+.show__leaf--r{right:0;transform:translate3d(calc(var(--open) * 101%),0,0)}
+.show__leaf--l{left:0;transform:translate3d(calc(var(--open) * -101%),0,0)}
+.show__leaf img{position:absolute;top:0;width:calc(200% - 2px);height:100%;max-width:none;object-fit:cover;transform:scale(var(--zoom));transform-origin:50% 50%}
 .show__leaf--r img{right:0}
 .show__leaf--l img{left:0}
-/* light falls across a leaf as it turns */
-.show__leaf::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(var(--open) * 1.4)}
-.show__leaf--r::after{background:linear-gradient(270deg,rgba(11,7,3,0),rgba(11,7,3,.8))}
-.show__leaf--l::after{background:linear-gradient(90deg,rgba(11,7,3,0),rgba(11,7,3,.8))}
+/* the leading edges catch a shadow as the doors part */
+.show__leaf::after{content:"";position:absolute;top:0;bottom:0;width:60px;pointer-events:none;opacity:clamp(0,calc(var(--open) * 6),1)}
+.show__leaf--r::after{left:0;background:linear-gradient(90deg,rgba(11,7,3,.45),transparent)}
+.show__leaf--l::after{right:0;background:linear-gradient(270deg,rgba(11,7,3,.45),transparent)}
 .show__media::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(29,24,18,.08),inset 0 0 80px rgba(11,7,3,.25)}
 
 /* ── 05 the studio: a pendant drops on its cord, the shade lands, the light comes on over Adir ── */
@@ -673,7 +677,7 @@ html.a11y-still .about__media .about__img{scale:1.1}
 
 /* ── still states for the walk (reduced motion / "stop animations") ── */
 @media (prefers-reduced-motion:reduce){
-  .rn-stage{transform:none} .rn-portal{display:none}
+  .rn-stage{transform:none} .rn-portal,.rn-sun{display:none}
   .cor{height:auto} .cor__stage{position:relative;height:auto;overflow:visible;padding:clamp(100px,12vw,150px) var(--pad) 60px}
   .cor__entry,.cor__fog,.cor__lines,.cor__meter{display:none}
   .cor__head,.cor__filters{position:static;transform:none;opacity:1;margin-bottom:24px} .cor__head .sec-lead{opacity:1}
@@ -684,7 +688,7 @@ html.a11y-still .about__media .about__img{scale:1.1}
   .about__lamp b{translate:none} .about__lamp i{transform:none} .about__dark{opacity:0} .about__beam{opacity:.6}
   .contact__door{clip-path:none}
 }
-html.a11y-still .rn-stage{transform:none} html.a11y-still .rn-portal{display:none}
+html.a11y-still .rn-stage{transform:none} html.a11y-still .rn-portal,html.a11y-still .rn-sun{display:none}
 html.a11y-still .cor{height:auto} html.a11y-still .cor__stage{position:relative;height:auto;overflow:visible;padding:clamp(100px,12vw,150px) var(--pad) 60px}
 html.a11y-still .cor__entry,html.a11y-still .cor__fog,html.a11y-still .cor__lines,html.a11y-still .cor__meter{display:none}
 html.a11y-still .cor__head,html.a11y-still .cor__filters{position:static;transform:none;opacity:1;margin-bottom:24px} html.a11y-still .cor__head .sec-lead{opacity:1}
@@ -710,3 +714,42 @@ html.a11y-still .contact__door{clip-path:none}
   .contact__main{padding-top:clamp(96px,8vw,124px)}
   .contact__door{inset:0 -56px -26px;margin-top:0}
 }
+/* the invitation sits centred under the arch */
+.contact__main{text-align:center;margin-inline:auto}
+.contact__main .eyebrow--rule{justify-content:center}
+.contact__main .eyebrow--rule::after{content:"";width:42px;height:1px;background:var(--gold);transform-origin:0 50%;transform:scaleX(clamp(0,calc(var(--spe,1) * 2),1))}
+.contact__title{justify-content:center}
+.contact__cta{display:flex;justify-content:center}
+@media (prefers-reduced-motion:reduce){ .contact__main .eyebrow--rule::after{transform:none} }
+html.a11y-still .contact__main .eyebrow--rule::after{transform:none}
+
+/* the corridor starts under the film's last screen, so when the film lets go the same room is already
+   there, pinned: no seam, no second copy sliding up. It stays invisible until it reaches the top. */
+.rn-after .viz.cor{margin-top:-100vh;z-index:3;background:transparent}
+.cor__stage{background:#0b0703}
+.rn-after .cor__stage{opacity:clamp(0,calc((var(--sp,0) * (1 + var(--H)) - .995) * 200),1)}
+@media (prefers-reduced-motion:reduce){ .rn-after .viz.cor{margin-top:0} .rn-after .cor__stage{opacity:1} }
+html.a11y-still .rn-after .viz.cor{margin-top:0} html.a11y-still .rn-after .cor__stage{opacity:1}
+
+/* ───────── LOGO: arched doorway + perspective A ───────── */
+.logo-mark{display:block;flex:none;overflow:visible}
+.logo{display:inline-flex;align-items:center;gap:12px;color:var(--gold-lt)}
+.logo .logo-mark{width:auto;height:40px}
+.logo__type{display:flex;flex-direction:column;line-height:1.1}
+.logo__name{font-family:var(--f-display);font-weight:500;font-size:19px;letter-spacing:.12em;color:var(--cream)}
+.logo__sub{font-size:11px;letter-spacing:.14em;color:rgba(231,201,141,.75);margin-top:3px}
+.rn-nav__logo{height:30px;width:auto;color:var(--gold-lt);margin-inline-end:10px}
+.rn-nav__mark{display:flex;align-items:center}
+.nav__mark.nav__mark{display:flex;flex-direction:row;align-items:center;gap:10px}
+.nav__logo{height:34px;width:auto;color:var(--gold-lt)}
+.nav__type{display:flex;flex-direction:column}
+.foot__base{align-items:center}
+.foot__logo .logo-mark{height:30px}
+.foot__logo .logo__name{font-size:15px}
+.foot__logo .logo__sub{font-size:10px}
+/* preloader: the mark fills with light from the threshold up */
+.rn-pre__house{width:72px;height:auto;aspect-ratio:64/84}
+.rn-pre__outline{stroke:rgba(200,161,90,.3);stroke-width:1.6}
+.rn-pre__solid{stroke:var(--gold-lt);stroke-width:2;fill:none}
+.rn-pre__glow{fill:rgba(255,214,140,.12);stroke:none}
+@media (max-width:860px){ .rn-nav__logo{height:24px} .foot__logo .logo__sub{display:none} }

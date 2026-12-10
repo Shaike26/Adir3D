@@ -1,3 +1,4 @@
+import { LogoMark, MARK } from '../components/Logo.jsx';
 import { useState } from 'react';
 import { useScrollFilm } from './useScrollFilm.js';
 import { CHAPTERS, FOOTER, NAV_SHORT } from './chapters.js';
@@ -20,10 +21,12 @@ function Preloader({ pct, done }) {
   return (
     <div className={`rn-pre${done ? ' rn-pre--done' : ''}`} role="status" aria-live="polite">
       <div className="rn-pre__inner">
-        <svg className="rn-pre__house" viewBox="0 0 120 160" aria-hidden="true">
-          <defs><clipPath id="rnFill"><rect x="0" y={y} width="120" height="160" /></clipPath></defs>
-          <path className="rn-pre__outline" d="M60 4 C86 4 110 26 110 56 L110 156 L10 156 L10 56 C10 26 34 4 60 4 Z" />
-          <path className="rn-pre__solid" clipPath="url(#rnFill)" d="M60 4 C86 4 110 26 110 56 L110 156 L10 156 L10 56 C10 26 34 4 60 4 Z" />
+        {/* the studio mark, filling with light from the threshold up as the film loads */}
+        <svg className="rn-pre__house" viewBox="0 0 64 84" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <defs><clipPath id="rnFill"><rect x="0" y={y * 84 / 160} width="64" height="84" /></clipPath></defs>
+          <g className="rn-pre__outline"><path d={MARK.arch} /><path d={MARK.a} /><path d={MARK.bar} /><path d={MARK.floor} /></g>
+          <path className="rn-pre__glow" clipPath="url(#rnFill)" d="M10 78 V32 A22 22 0 0 1 54 32 V78 Z" />
+          <g className="rn-pre__solid" clipPath="url(#rnFill)"><path d={MARK.arch} /><path d={MARK.a} /><path d={MARK.bar} /><path d={MARK.floor} /></g>
         </svg>
         <div className="rn-pre__mark">אדיר אסייג</div>
         <div className="rn-pre__pct">{pct}<i>%</i></div>
@@ -45,6 +48,7 @@ function Nav({ stuck, onGo, onBrief }) {
         </nav>
         <button className="rn-nav__mark" onClick={() => jump(0)} aria-label="סטודיו אדיר אסייג, לתחילת הסרט">
           <span className="rn-nav__rule" />
+          <LogoMark className="rn-nav__logo" />
           <span className="rn-nav__name">אדיר&nbsp;אסייג</span>
           <span className="rn-nav__rule" />
         </button>
@@ -144,11 +148,10 @@ export default function RannHome({ onBrief, onNext }) {
         <div className="rn-stage__vignette" />
         <div className="rn-stage__grain" />
       </div>
-      {/* the hand-over: a doorway opens in the film onto the first room of the walk */}
-      <div className="rn-portal" aria-hidden="true"
-        style={{ WebkitMaskImage: 'url(./media/gate.svg)', maskImage: 'url(./media/gate.svg)' }}>
-        <img src="./media/viz/v17.webp" alt="" width="1400" height="788" decoding="async" />
-      </div>
+      {/* the hand-over: the camera walks into the setting sun, the light floods the screen, and as it
+          clears your eyes adjust to the first room of the walk */}
+      <div className="rn-sun" aria-hidden="true" />
+      <div className="rn-portal" aria-hidden="true"><img src="./media/viz/v17.webp" alt="" width="1400" height="788" decoding="async" /></div>
       <Rail active={section} onGo={goTo} />
       <div className="rn-copy">
         {CHAPTERS.map((c, i) =>
