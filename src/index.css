@@ -582,10 +582,14 @@ html.a11y-still .about__media .about__img{scale:1.1}
   transform:scale(calc(1 - var(--e1) * .8 + var(--walk) * .12));border-radius:calc(var(--e1) * 24px);
   opacity:calc(1 - var(--e1) * .45)}
 .cor__entry img{width:100%;height:100%;object-fit:cover}
+/* a dark wash under the heading while the room is full screen, so the words read over the bright render */
+.cor__entry::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(270deg,rgba(11,7,3,.86) 0%,rgba(11,7,3,.62) 32%,rgba(11,7,3,.18) 62%,transparent 80%),
+             linear-gradient(0deg,rgba(11,7,3,.35),transparent 40%);opacity:calc(1 - var(--e1))}
 /* captions */
 .cor__head{position:absolute;z-index:3;top:clamp(84px,12vh,120px);right:var(--pad);max-width:min(560px,90vw);
   transform:translate3d(0,calc((1 - var(--e1)) * 34vh),0) scale(calc(1.12 - var(--e1) * .12));transform-origin:100% 0;
-  text-shadow:0 2px 30px rgba(11,7,3,.9)}
+  text-shadow:0 1px 2px rgba(11,7,3,.6),0 2px 30px rgba(11,7,3,.9)}
 .cor__head .sec-lead{opacity:calc(1 - var(--walk) * 4)}
 .cor__filters{position:absolute;z-index:3;bottom:clamp(20px,4vh,40px);right:var(--pad);margin:0;opacity:var(--e1)}
 .cor__meter{position:absolute;z-index:3;bottom:clamp(30px,5vh,52px);left:var(--pad);display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(246,239,226,.66);opacity:var(--e1)}
@@ -600,24 +604,25 @@ html.a11y-still .about__media .about__img{scale:1.1}
   .cor__meter{display:none}
 }
 
-/* ── 04 the doors: each project's photograph is a pair of leaves that swing open onto the next ── */
+/* ── 04 the doors: each project's photograph is a pair of leaves that swing open onto the next ──
+   The leaves fade as they turn past ~45°, so no edge-on strip is left at the sides, and they overlap
+   by a pixel so no seam shows down the middle while closed. */
 .show__media{perspective:1800px;perspective-origin:50% 50%;background:#1a120a}
 .show__fig{clip-path:none;--open:0;transform-style:preserve-3d;pointer-events:none;
-  opacity:calc(1 - clamp(0,calc((var(--open) - .92) * 12.5),1))}
+  visibility:visible;opacity:calc(1 - clamp(0,calc((var(--open) - .32) / .26),1))}
 .show__fig[aria-hidden="false"]{pointer-events:auto}
 .show__fig:first-child{clip-path:none}
-.show__leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;backface-visibility:hidden;
+.show__leaf{position:absolute;top:0;bottom:0;width:calc(50% + 2px);overflow:hidden;backface-visibility:hidden;
   transform-origin:var(--hinge) 50%}
-.show__leaf--r{right:0;--hinge:100%;transform:rotateY(calc(var(--open) * 96deg))}
-.show__leaf--l{left:0;--hinge:0%;transform:rotateY(calc(var(--open) * -96deg))}
-.show__leaf img{position:absolute;top:0;width:200%;height:100%;max-width:none;object-fit:cover;transform:scale(var(--zoom));transform-origin:50% 50%}
+.show__leaf--r{right:0;--hinge:100%;transform:rotateY(calc(var(--open) * 78deg))}
+.show__leaf--l{left:0;--hinge:0%;transform:rotateY(calc(var(--open) * -78deg))}
+.show__leaf img{position:absolute;top:0;width:calc(200% - 4px);height:100%;max-width:none;object-fit:cover;transform:scale(var(--zoom));transform-origin:50% 50%}
 .show__leaf--r img{right:0}
 .show__leaf--l img{left:0}
-/* light falls across a leaf as it turns, and the seam reads as a door */
-.show__leaf::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(var(--open) * .9)}
-.show__leaf--r::after{background:linear-gradient(270deg,rgba(11,7,3,0),rgba(11,7,3,.85))}
-.show__leaf--l::after{background:linear-gradient(90deg,rgba(11,7,3,0),rgba(11,7,3,.85))}
-.show__leaf--r::before{content:"";position:absolute;top:0;bottom:0;left:0;width:1px;z-index:1;background:rgba(246,239,226,.35);opacity:calc(.4 + var(--open))}
+/* light falls across a leaf as it turns */
+.show__leaf::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(var(--open) * 1.4)}
+.show__leaf--r::after{background:linear-gradient(270deg,rgba(11,7,3,0),rgba(11,7,3,.8))}
+.show__leaf--l::after{background:linear-gradient(90deg,rgba(11,7,3,0),rgba(11,7,3,.8))}
 .show__media::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(29,24,18,.08),inset 0 0 80px rgba(11,7,3,.25)}
 
 /* ── 05 the studio: a pendant drops on its cord, the shade lands, the light comes on over Adir ── */
@@ -630,26 +635,33 @@ html.a11y-still .about__media .about__img{scale:1.1}
 .about__beam{position:absolute;inset:-10% -20% 20%;pointer-events:none;mix-blend-mode:screen;
   background:radial-gradient(45% 55% at 50% 0%,rgba(255,214,140,.38),transparent 70%);opacity:clamp(0,calc(var(--spe,1) * 4 - 2.8),1)}
 
-/* ── 06 the front door: an arched doorway draws itself around the invitation, lit from inside ── */
-.contact__main{position:relative;isolation:isolate}
-.contact__door{position:absolute;z-index:-1;right:-7%;bottom:-16%;width:min(54%,300px);height:auto;overflow:visible;fill:none;stroke:rgba(231,201,141,.5);stroke-width:1.4}
-.contact__arch{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - clamp(0,calc(var(--spe,1) * 1.6 - .1),1))}
-.contact__arch--in{stroke:rgba(231,201,141,.22);stroke-dashoffset:calc(1 - clamp(0,calc(var(--spe,1) * 1.6 - .35),1))}
-.contact__door{filter:drop-shadow(0 0 22px rgba(255,214,140,calc(var(--spe,1) * .25)))}
+/* ── 06 the front door: an arched doorway rises from its threshold around the invitation, lit from inside.
+   The text keeps clear of it: the column is narrowed and the arch springs above the first line. ── */
+.contact__main{position:relative;isolation:isolate;max-width:470px}
+.contact__lead{max-width:24ch}
+.contact__door{position:absolute;z-index:-1;inset:0 -48px -40px;margin-top:calc((100% + 96px) * -.44);
+  border:1.4px solid rgba(231,201,141,.5);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none;
+  clip-path:inset(calc((1 - clamp(0,calc(var(--spe,1) * 1.5 - .1),1)) * 100%) -40px 0 -40px);
+  box-shadow:0 0 40px -10px rgba(255,214,140,calc(var(--spe,1) * .35)),inset 0 0 60px -20px rgba(255,214,140,calc(var(--spe,1) * .25))}
+.contact__door::before{content:"";position:absolute;inset:18px 18px 0;border:1px solid rgba(231,201,141,.22);border-bottom:0;border-radius:999px 999px 0 0}
+/* the threshold the door stands on */
+.contact__door::after{content:"";position:absolute;bottom:0;left:-40px;right:-40px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(231,201,141,.6) 18%,rgba(231,201,141,.6) 82%,transparent)}
+@media (min-width:861px){ .contact{padding-top:clamp(200px,20vw,290px)} }
+@media (max-width:860px){ .contact__door{display:none} }
 
 /* ── the floor plan ── */
 .way{position:fixed;z-index:60;left:50%;bottom:18px;translate:-50% 140%;opacity:0;display:flex;align-items:center;gap:14px;
-  padding:8px 14px 8px 10px;border-radius:999px;background:rgba(15,9,3,.78);border:1px solid rgba(231,201,141,.22);
+  padding:8px 10px;border-radius:999px;background:rgba(15,9,3,.78);border:1px solid rgba(231,201,141,.22);
   transition:translate .5s var(--out),opacity .4s ease}
 .way--on{translate:-50% 0;opacity:1}
-.way__now{margin:0;font-size:12px;letter-spacing:.06em;color:var(--gold-lt);white-space:nowrap;min-width:9.5em}
 .way__plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,auto);gap:3px}
 .way__room{display:block;width:18px;height:12px;border:1px solid rgba(231,201,141,.4);border-radius:2px;background:transparent;transition:background-color .3s ease,border-color .3s ease;padding:0;position:relative}
 .way__room::before{content:"";position:absolute;inset:-14px -3px}
 .way__room.is-past{background:rgba(231,201,141,.22)}
 .way__room.is-here{background:var(--gold-lt);border-color:var(--gold-lt)}
 .way__room:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-@media (max-width:860px){ .way{bottom:12px;padding:6px 12px 6px 8px} .way__now{min-width:0} .about__lamp{display:none} }
+@media (max-width:860px){ .way{bottom:12px;padding:6px 8px} .about__lamp{display:none} }
 @media (prefers-reduced-motion:reduce){ .way{transition:none} }
 
 /* ── still states for the walk (reduced motion / "stop animations") ── */
@@ -663,7 +675,7 @@ html.a11y-still .about__media .about__img{scale:1.1}
   .cor__item{position:static;width:auto;margin:0;transform:none;opacity:1}
   .show__leaf{transform:none}
   .about__lamp b{translate:none} .about__lamp i{transform:none} .about__dark{opacity:0} .about__beam{opacity:.6}
-  .contact__arch,.contact__arch--in{stroke-dashoffset:0}
+  .contact__door{clip-path:none}
 }
 html.a11y-still .rn-stage{transform:none} html.a11y-still .rn-portal{display:none}
 html.a11y-still .cor{height:auto} html.a11y-still .cor__stage{position:relative;height:auto;overflow:visible;padding:clamp(100px,12vw,150px) var(--pad) 60px}
@@ -674,4 +686,4 @@ html.a11y-still .cor__list{position:static;display:grid;grid-template-columns:re
 html.a11y-still .cor__item{position:static;width:auto;margin:0;transform:none;opacity:1}
 html.a11y-still .show__leaf{transform:none}
 html.a11y-still .about__lamp b{translate:none} html.a11y-still .about__lamp i{transform:none} html.a11y-still .about__dark{opacity:0} html.a11y-still .about__beam{opacity:.6}
-html.a11y-still .contact__arch,html.a11y-still .contact__arch--in{stroke-dashoffset:0}
+html.a11y-still .contact__door{clip-path:none}

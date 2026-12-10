@@ -44,12 +44,12 @@ export default function Showcase() {
       figs.current.forEach((el, i) => {
         if (!el) return;
         // a project's doors open as you move on to the next one; the next waits behind, a step back
-        let o = clamp((pos - i) / 0.85, 0, 1);            // how far this project's doors have opened
+        let o = clamp((pos - i) / 0.9, 0, 1);            // how far this project's doors have opened
         let t = i === 0 ? 1 : clamp((pos - (i - 1)) / 0.85, 0, 1); // how far we have walked up to it
         if (t >= 0.5) active = i; // the copy changes as the doors pass halfway
         if (quick) { o = o >= 0.5 ? 1 : 0; t = t >= 0.5 ? 1 : 0; }
         el.style.setProperty('--open', ease(o).toFixed(4));
-        el.style.setProperty('--zoom', quick ? 1 : (1.16 - 0.16 * ease(t)).toFixed(4));
+        el.style.setProperty('--zoom', quick ? 1 : (1.05 - 0.05 * ease(t)).toFixed(4)); // a small step back, so it doesn't compete with the doors
       });
       s.style.setProperty('--show-p', (pos / (PROJECTS.length - 1)).toFixed(4));
       if (active !== lastK) { lastK = active; setK(active); }

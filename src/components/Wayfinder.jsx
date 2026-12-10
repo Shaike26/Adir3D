@@ -25,10 +25,8 @@ export default function Wayfinder() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still');
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (n === '01' ? 0 : 2), behavior: still ? 'auto' : 'smooth' });
   };
-  const cur = ROOMS.find((r) => r[0] === room);
   return (
     <nav className={`way${room !== '01' ? ' way--on' : ''}`} aria-label="מפת הסיור">
-      <p className="way__now" aria-live="polite"><bdi dir="ltr">{cur?.[0]}</bdi> · {cur?.[1]}</p>
       <ol className="way__plan">
         {ROOMS.map(([n, label]) => (
           <li key={n}><button className={`way__room${n === room ? ' is-here' : ''}${n < room ? ' is-past' : ''}`} onClick={() => go(n)} aria-current={n === room ? 'location' : undefined} aria-label={`${n} ${label}`} /></li>
