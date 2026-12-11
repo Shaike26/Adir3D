@@ -786,10 +786,11 @@ html.a11y-still .rn-after .viz.cor{margin-top:0} html.a11y-still .rn-after .cor_
   .show__lead{display:none}
   .show__item .btn{margin-top:10px}
   /* corridor: photos face you down the middle of the corridor, one at a time */
-  .cor{--lane:3vw;--pw:84vw}
-  .cor__item{transform:translate3d(calc(var(--side) * var(--lane)),calc(var(--dy) * .6vh + 4vh),calc(var(--z) * -1px));
+  .cor{--lane:4vw;--pw:94vw}
+  /* photos alternate high and low down the corridor so the screen is filled, not one small card in the middle */
+  .cor__item{transform:translate3d(calc(var(--side) * var(--lane)),calc(var(--side) * 15vh + 3vh),calc(var(--z) * -1px));
     opacity:calc(min(clamp(0,calc((var(--d) + 160) / 200),1),clamp(0,calc((950 - var(--d)) / 300),1)) * var(--e1))}
-  .cor__scene{perspective:700px;perspective-origin:50% 50%}
+  .cor__scene{perspective:1300px;perspective-origin:50% 50%}
   .cor__entry{opacity:calc(1 - var(--e1))}
   .cor__head{top:72px}
   .cor__head .sec-title{font-size:28px}
@@ -816,4 +817,14 @@ html.a11y-still .rn-after .viz.cor{margin-top:0} html.a11y-still .rn-after .cor_
   /* keep clear of the accessibility button in the bottom corner */
   .contact .foot__base{padding-bottom:64px}
   .pp-next{margin-bottom:0}
+}
+@media (max-width:860px){
+  /* showcase fills the phone: the photograph takes whatever height the copy leaves */
+  .show__stage{height:100svh}
+  .show__grid{height:100%;grid-template-rows:auto auto;align-content:start;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .show__media{aspect-ratio:auto;height:clamp(220px,calc(100svh - 64px - 2vh - 312px),62svh)}
+  .show__media .show__fig img{height:100%}
+  /* blueprint fills the phone: a taller sheet, the copy and sheet centred together */
+  .bp__stage{align-content:center}
+  .bp__frame{aspect-ratio:4/3}
 }

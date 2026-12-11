@@ -44,8 +44,8 @@ export default function Showcase() {
       figs.current.forEach((el, i) => {
         if (!el) return;
         // a project's doors open as you move on to the next one; the next waits behind, a step back
-        let o = clamp((pos - i - 0.2) / 0.6, 0, 1);      // doors part in the middle of the stretch, each project holds still first
-        let t = i === 0 ? 1 : clamp((pos - (i - 1) - 0.2) / 0.6, 0, 1); // how far we have walked up to it
+        let o = clamp((pos - i - 0.3) / 0.4, 0, 1);      // doors part in the middle of the stretch, each project holds still first
+        let t = i === 0 ? 1 : clamp((pos - (i - 1) - 0.3) / 0.4, 0, 1); // how far we have walked up to it
         if (t >= 0.5) active = i; // the copy changes as the doors pass halfway
         if (quick) { o = o >= 0.5 ? 1 : 0; t = t >= 0.5 ? 1 : 0; }
         el.style.setProperty('--open', ease(o).toFixed(4));
@@ -62,7 +62,20 @@ export default function Showcase() {
       paint(cur);
     };
     let lastT = -1;
+    // when scrolling comes to rest with the doors half open, glide to the nearest project, so the
+    // showcase never sits between two photographs (most noticeable on phones, where a flick ends anywhere)
+    let idle = 0;
+    const settle = () => {
+      if (!box || still() || box.total <= 0) return;
+      const y = window.scrollY, t = y - box.top;
+      if (t <= 0 || t >= box.total) return;
+      const pos = (t / box.total) * (PROJECTS.length - 1), f = pos - Math.floor(pos);
+      if (f < 0.28 || f > 0.72) return;                        // already holding on a project
+      const to = Math.round(pos);
+      window.scrollTo({ top: box.top + (to / (PROJECTS.length - 1)) * box.total + (to ? 0 : 1), behavior: 'smooth' });
+    };
     const on = () => {
+      clearTimeout(idle); idle = setTimeout(settle, 180);
       target = measure();
       if (target === lastT && cur === target) return; // off this section: no work while the rest scrolls
       lastT = target;
@@ -74,7 +87,7 @@ export default function Showcase() {
     ro?.observe(document.body);
     window.addEventListener('scroll', on, { passive: true });
     window.addEventListener('resize', resize);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', resize); ro?.disconnect(); cancelAnimationFrame(raf); };
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', resize); ro?.disconnect(); cancelAnimationFrame(raf); clearTimeout(idle); };
   }, []);
 
   return (
