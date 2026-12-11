@@ -819,12 +819,27 @@ html.a11y-still .rn-after .viz.cor{margin-top:0} html.a11y-still .rn-after .cor_
   .pp-next{margin-bottom:0}
 }
 @media (max-width:860px){
-  /* showcase fills the phone: the photograph takes whatever height the copy leaves */
-  .show__stage{height:100svh}
-  .show__grid{height:100%;grid-template-rows:auto auto;align-content:start;padding-bottom:max(18px,env(safe-area-inset-bottom))}
-  .show__media{aspect-ratio:auto;height:clamp(220px,calc(100svh - 64px - 2vh - 312px),62svh)}
+  /* showcase fills the phone: a column the height of the visible screen (it follows Safari's toolbars),
+     the photograph takes every pixel the copy leaves */
+  .show__stage{height:100vh;height:100dvh;display:block}
+  .show__grid{height:100%;display:flex;flex-direction:column;align-items:stretch;gap:12px;box-sizing:border-box;
+    padding-top:calc(64px + 12px);padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .show__media{order:-1;flex:1 1 0;min-height:180px;height:auto;aspect-ratio:auto}
   .show__media .show__fig img{height:100%}
-  /* blueprint fills the phone: a taller sheet, the copy and sheet centred together */
-  .bp__stage{align-content:center}
-  .bp__frame{aspect-ratio:4/3}
+  .show__copy{flex:none}
+  .show__ticks{margin-top:4px;padding-inline-end:56px}
+  /* blueprint fills the phone the same way: copy on top, the sheet takes the rest */
+  .bp__stage{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:16px;
+    padding:calc(64px + 16px) var(--pad) max(14px,env(safe-area-inset-bottom))}
+  .bp__copy{flex:none}
+  .bp__copy .sec-title{font-size:30px}
+  .bp__body{margin-top:10px;font-size:15px;line-height:1.6}
+  .bp__sheet{flex:1 1 0;min-height:200px;display:flex;flex-direction:column}
+  .bp__frame{flex:1 1 0;min-height:0;aspect-ratio:auto}
+  /* a tall phone sheet: the drawing and the render sit on a band across its middle at almost full width,
+     with blueprint paper above and below, instead of cropping away the sides of the drawing */
+  .bp__draw,.bp__photo{inset:auto;left:-14%;top:50%;width:128%;max-width:none;height:auto;aspect-ratio:1400/788;translate:0 -50%}
+  .bp__edge{left:calc(clamp(0,(var(--bp) - .55) / .35,1) * -128% + 114%)}
+  .bp__cap{margin-top:8px;padding-inline-end:56px}
 }
+
