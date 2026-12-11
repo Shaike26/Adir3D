@@ -405,16 +405,16 @@ html.a11y-still [data-reveal]{opacity:1 !important;transform:none !important}
 .bp__title b{font-family:var(--f-display);font-weight:500;font-size:1.2em;letter-spacing:.06em}
 .bp__draw{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#eaf4ff;stroke-linecap:round;
   opacity:calc(1 - clamp(0,(var(--bp) - .62) / .3,1) * .78)}
-.bp__draw line{stroke-dasharray:1 1}
 .bp__g--h{stroke-width:2.6}
 .bp__g--m{stroke-width:1.6}
 .bp__g--l{stroke-width:.9;stroke-opacity:.8}
-.bp__g--d line{stroke-dasharray:.012 .01;stroke-width:1;stroke-opacity:.7}
+.bp__g--d{stroke-width:1;stroke-opacity:.7}
 .bp__g--ax{stroke-width:.8;stroke-opacity:.55}
-.bp__g--ax line{stroke-dasharray:.06 .015 .01 .015}
 /* passes: axes, outline, openings, detail, hidden lines; each takes .26 of the drawing stretch, .045 apart */
-.bp__g{stroke-dashoffset:calc(1 - clamp(0,(var(--bp) - var(--i) * .045) / .26,1))}
-.bp__g--d,.bp__g--ax{stroke-dashoffset:0;opacity:clamp(0,(var(--bp) - var(--i) * .045) * 6,1)}
+.bp__g{--gp:clamp(0,calc((var(--bp) - var(--i) * .045) / .26),1)}
+.bp__g line{stroke-dashoffset:calc(var(--len) * (1 - var(--gp)) * 1px)}
+.bp__g--d line,.bp__g--ax line{stroke-dashoffset:0}
+.bp__g--d,.bp__g--ax{opacity:clamp(0,calc((var(--bp) - var(--i) * .045) * 6),1)}
 .bp__notes{opacity:clamp(0,(var(--bp) - .3) * 6,1);stroke:#eaf4ff;stroke-width:1.2}
 .bp__notes circle{fill:#0f3766}
 .bp__notes path{fill:#eaf4ff;stroke:none}
@@ -432,7 +432,6 @@ html.a11y-still [data-reveal]{opacity:1 !important;transform:none !important}
 @media (max-width:860px){
   .bp{height:220vh;--bp:clamp(0,calc((var(--sp,0) - .3125) / .375),1)}
   .bp__stage{grid-template-columns:1fr;align-content:center;gap:28px;padding-top:88px}
-  .bp__frame{aspect-ratio:4/5}
   .bp__body{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -766,3 +765,55 @@ html.a11y-still .rn-after .viz.cor{margin-top:0} html.a11y-still .rn-after .cor_
 .socials svg .fill{fill:currentColor;stroke:none}
 @media (hover:hover) and (pointer:fine){ .socials a:hover{background:var(--gold-lt);color:var(--ink);border-color:var(--gold-lt)} }
 .socials a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* ═════════ MOBILE PASS ═════════ */
+/* sliding doors: force the rounded frame to clip its moving leaves (iOS Safari lets transformed
+   layers escape overflow:hidden + border-radius, which left strips of other projects at the sides) */
+.show__media{clip-path:inset(0 round 22px);isolation:isolate}
+@media (max-width:860px){
+  /* the accessibility button moves out of the headings, to the bottom corner */
+  .a11y-btn{top:auto;bottom:14px;left:10px;width:44px;height:44px}
+  /* the floor plan needs the width the phone doesn't have */
+  .way{display:none}
+  /* showcase: start under the bar instead of centring a column taller than the screen */
+  .show__stage{align-items:flex-start}
+  .show__grid{padding-top:calc(64px + 2vh);gap:14px}
+  .show__media{aspect-ratio:16/11;border-radius:16px;clip-path:inset(0 round 16px)}
+  .show .eyebrow{margin-bottom:4px}
+  .show .sec-title{font-size:26px;margin:0}
+  .show__items{margin-top:6px;min-height:0}
+  .show__title{font-size:22px;margin-top:4px}
+  .show__lead{display:none}
+  .show__item .btn{margin-top:10px}
+  /* corridor: photos face you down the middle of the corridor, one at a time */
+  .cor{--lane:3vw;--pw:84vw}
+  .cor__item{transform:translate3d(calc(var(--side) * var(--lane)),calc(var(--dy) * .6vh + 4vh),calc(var(--z) * -1px));
+    opacity:calc(min(clamp(0,calc((var(--d) + 160) / 200),1),clamp(0,calc((950 - var(--d)) / 300),1)) * var(--e1))}
+  .cor__scene{perspective:700px;perspective-origin:50% 50%}
+  .cor__entry{opacity:calc(1 - var(--e1))}
+  .cor__head{top:72px}
+  .cor__head .sec-title{font-size:28px}
+  .cor__filters{bottom:22px;left:0;right:0;padding-inline:var(--pad) 64px;justify-content:flex-start;gap:6px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);scrollbar-width:none}
+  .cor__filters::-webkit-scrollbar{display:none}
+  .cor__filters .filter{padding:8px 14px;font-size:14px;min-height:40px}
+  .cor__no{display:none}
+  /* blueprint: the whole sheet, not a crop of its middle; a quieter title strip */
+  .bp{height:200vh;--bp:clamp(0,calc((var(--sp,0) - .3333) / .3333),1)}
+  .bp__stage{padding-top:76px;gap:18px}
+  .bp__title{font-size:8px}
+  .bp__title>*{padding:4px 7px}
+  .bp__title>:nth-child(2){display:none}
+  .bp__tag{top:14px;font-size:10px;padding:3px 8px}
+  .bp__tag--a,.bp__tag--b{right:14px}
+  .bp__notes text{font-size:24px}
+  .bp__cap{font-size:12px}
+}
+/* the corridor's end wall sits behind the hanging photos on every engine */
+.cor__entry{z-index:0}
+.cor__scene{z-index:1}
+@media (max-width:860px){
+  /* keep clear of the accessibility button in the bottom corner */
+  .contact .foot__base{padding-bottom:64px}
+  .pp-next{margin-bottom:0}
+}

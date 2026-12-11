@@ -29,9 +29,13 @@ export default function Blueprint() {
             <svg className="bp__draw" viewBox={`0 0 ${BP_W} ${BP_H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               {BP_GROUPS.map((g, i) => (
                 <g key={i} className={`bp__g bp__g--${g.w}`} style={{ '--i': i }}>
-                  {g.l.map(([x1, y1, x2, y2], j) => (
-                    <line key={j} x1={x1} y1={y1} x2={x2} y2={y2} pathLength="1" />
-                  ))}
+                  {g.l.map(([x1, y1, x2, y2], j) => {
+                    // real lengths, not pathLength: Safari ignores pathLength for dashes, which
+                    // turned every line into scattered dots on iPhone
+                    const len = Math.ceil(Math.hypot(x2 - x1, y2 - y1)) + 2;
+                    const dashed = g.w === 'd' ? '9 7' : g.w === 'ax' ? '42 10 6 10' : `${len} ${len}`;
+                    return <line key={j} x1={x1} y1={y1} x2={x2} y2={y2} strokeDasharray={dashed} style={{ '--len': len }} />;
+                  })}
                 </g>
               ))}
               <g className="bp__notes">
